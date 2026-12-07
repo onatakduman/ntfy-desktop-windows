@@ -376,6 +376,69 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
 
+                <!--  Support Notidesk  -->
+                <TextBlock
+                    Margin="0,12,0,0"
+                    Style="{StaticResource BodyStrongTextBlockStyle}"
+                    Text="Support Notidesk"
+                    Visibility="{x:Bind helpers:XamlHelpers.BoolToVisibility(ViewModel.ShowSupporterCard), Mode=OneWay}" />
+                <Border
+                    Padding="16"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{StaticResource ControlCornerRadius}"
+                    Visibility="{x:Bind helpers:XamlHelpers.BoolToVisibility(ViewModel.ShowSupporterCard), Mode=OneWay}">
+                    <StackPanel Spacing="10">
+                        <!--  Owned: thank-you badge  -->
+                        <StackPanel
+                            Orientation="Horizontal"
+                            Spacing="12"
+                            Visibility="{x:Bind helpers:XamlHelpers.BoolToVisibility(ViewModel.IsSupporter), Mode=OneWay}">
+                            <FontIcon
+                                FontSize="20"
+                                Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                Glyph="&#xEB52;" />
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="Notidesk Supporter" />
+                                <TextBlock
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Text="Thank you for supporting Notidesk!" />
+                            </StackPanel>
+                        </StackPanel>
+                        <!--  Not owned: the offer  -->
+                        <StackPanel Spacing="10" Visibility="{x:Bind helpers:XamlHelpers.InvertBoolToVisibility(ViewModel.IsSupporter), Mode=OneWay}">
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="Every feature in Notidesk is free. If it's useful to you, a one-time purchase supports its development." TextWrapping="Wrap" />
+                                <TextBlock
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Text="Supporters get a thank-you badge here. Nothing else changes."
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <Button Command="{x:Bind ViewModel.PurchaseSupporterCommand}" Style="{StaticResource AccentButtonStyle}">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <FontIcon FontSize="14" Glyph="&#xEB51;" />
+                                        <TextBlock Text="{x:Bind ViewModel.SupporterButtonText, Mode=OneWay}" />
+                                    </StackPanel>
+                                </Button>
+                                <ProgressRing
+                                    Width="18"
+                                    Height="18"
+                                    IsActive="{x:Bind ViewModel.IsPurchasingSupporter, Mode=OneWay}" />
+                            </StackPanel>
+                        </StackPanel>
+                        <TextBlock
+                            Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="{x:Bind ViewModel.SupporterError, Mode=OneWay}"
+                            TextWrapping="Wrap"
+                            Visibility="{x:Bind helpers:XamlHelpers.StringToVisibility(ViewModel.SupporterError), Mode=OneWay}" />
+                    </StackPanel>
+                </Border>
+
                 <TextBlock
                     Margin="4,8,0,0"
                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"

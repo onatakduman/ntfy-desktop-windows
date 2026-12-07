@@ -47,6 +47,9 @@ public partial class App : Application
 
     public static AppSettings Settings { get; private set; } = null!;
 
+    /// <summary>The optional Supporter add-on (Microsoft Store).</summary>
+    public static SupporterService Supporter { get; } = new();
+
     /// <summary>The shared shell view model (sidebar topics + current message pane).</summary>
     public static MainViewModel Main { get; private set; } = null!;
 

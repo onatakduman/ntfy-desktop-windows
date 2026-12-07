@@ -29,6 +29,7 @@ data into files, commits, issues or logs.
 | `Services/PersistenceService.cs` | JSON state in `%LOCALAPPDATA%\Packages\ONATAKDUMAN.ntfy_7pe54xh56ptzt\LocalState` (`subscriptions.json`, `messages.json`, `settings.json`) |
 | `Services/UrlLauncher.cs` | Only http/https/mailto are opened from message content |
 | `Services/AppIcon.cs` | Tray/window icon, embedded and loaded synchronously |
+| `Services/SupporterService.cs` | Optional "Notidesk Supporter" durable add-on (Store ID `9NFQW5JM3GLM`, product ID `NotideskSupporter`, $4.99). Unlocks nothing: every feature stays free; owners only see a thank-you badge in Settings. The card hides when the Store has no product (sideloaded/debug builds) |
 | `ViewModels/`, `Views/` | MVVM view models and XAML; `SettingsPageViewModel` owns the Start with Windows toggle (`StartupTask` id `NotideskStartup`) |
 | `Package.appxmanifest` | Package identity, capabilities, startup task, toast activation |
 | `.github/workflows/ci.yml` | Release builds for x64 and ARM64 on every push/PR to `main` |

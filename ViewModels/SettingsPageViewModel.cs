@@ -43,6 +43,60 @@ public partial class SettingsPageViewModel : ObservableObject
         _loading = false;
 
         _ = LoadStartupStateAsync();
+        _ = LoadSupporterAsync();
+    }
+
+    // --- Support Notidesk (optional one-time Store add-on; nothing is locked) ---
+
+    /// <summary>Card is shown when the add-on can be sold here or is already owned.</summary>
+    [ObservableProperty]
+    public partial bool ShowSupporterCard { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsSupporter { get; set; }
+
+    [ObservableProperty]
+    public partial string SupporterButtonText { get; set; } = "Become a Supporter";
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(PurchaseSupporterCommand))]
+    public partial bool IsPurchasingSupporter { get; set; }
+
+    [ObservableProperty]
+    public partial string? SupporterError { get; set; }
+
+    private async Task LoadSupporterAsync()
+    {
+        await App.Supporter.LoadAsync();
+        ApplySupporterState();
+    }
+
+    private void ApplySupporterState()
+    {
+        var supporter = App.Supporter;
+        IsSupporter = supporter.IsSupporter;
+        ShowSupporterCard = supporter.IsSupporter || supporter.IsAvailable;
+        SupporterButtonText = supporter.FormattedPrice is { } price
+            ? $"Become a Supporter – {price}"
+            : "Become a Supporter";
+    }
+
+    private bool CanPurchaseSupporter() => !IsPurchasingSupporter;
+
+    [RelayCommand(CanExecute = nameof(CanPurchaseSupporter))]
+    private async Task PurchaseSupporterAsync()
+    {
+        IsPurchasingSupporter = true;
+        SupporterError = null;
+        try
+        {
+            SupporterError = await App.Supporter.PurchaseAsync();
+            ApplySupporterState();
+        }
+        finally
+        {
+            IsPurchasingSupporter = false;
+        }
     }
 
     // --- Start with Windows (packaged StartupTask declared in Package.appxmanifest) ---

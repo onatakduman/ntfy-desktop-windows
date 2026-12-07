@@ -34,6 +34,10 @@ Notidesk connects only to:
   attachment or image preview, or when you use an action button. Links you open are
   handed to your default browser.
 
+- **The Microsoft Store or the Mac App Store**, only to show and process the optional
+  Notidesk Supporter purchase and to check whether you own it. The store handles the
+  payment; the developer receives no payment details or personal data from the app.
+
 Those servers are run by their operators, not by the developer of Notidesk. What they
 log or store is governed by their own policies; for ntfy.sh, see
 [docs.ntfy.sh/privacy](https://docs.ntfy.sh/privacy/).
