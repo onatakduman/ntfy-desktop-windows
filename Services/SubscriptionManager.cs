@@ -103,10 +103,18 @@ public sealed class SubscriptionManager
         // the newest message already in history (Messages is newest-first).
         foreach (var sub in Subscriptions)
         {
-            sub.LastMessageId ??= Messages.FirstOrDefault(m =>
+            var newest = Messages.FirstOrDefault(m =>
                 m.Topic == sub.Topic &&
                 ServerCredential.SameServer(m.ServerUrl, sub.ServerUrl) &&
-                !string.IsNullOrEmpty(m.Id))?.Id;
+                !string.IsNullOrEmpty(m.Id));
+            if (sub.LastMessageId is null && newest is not null)
+            {
+                sub.LastMessageId = newest.Id;
+            }
+            if (sub.LastMessageTime == 0 && newest is not null && newest.Id == sub.LastMessageId)
+            {
+                sub.LastMessageTime = newest.Time;
+            }
         }
 
         StartAll();
@@ -469,11 +477,24 @@ public sealed class SubscriptionManager
 
             if (!string.IsNullOrEmpty(msg.Id))
             {
-                if (!_seenMessageIds.Add(msg.Id))
+                if (_seenMessageIds.Contains(msg.Id))
                 {
                     return; // duplicate (e.g. redelivered after reconnect)
                 }
+
+                // When the since= marker is no longer in the server's cache, ntfy
+                // answers with every message it still has. Those older than the newest
+                // one we already received were seen here before; if they're not in
+                // history any more the user deleted or cleared them (or they were
+                // trimmed), so don't bring them back or toast them again.
+                if (msg.Time > 0 && msg.Time < sub.LastMessageTime)
+                {
+                    return;
+                }
+
+                _seenMessageIds.Add(msg.Id);
                 sub.LastMessageId = msg.Id;
+                sub.LastMessageTime = Math.Max(sub.LastMessageTime, msg.Time);
             }
 
             Messages.Insert(0, msg);

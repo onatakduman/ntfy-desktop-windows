@@ -65,6 +65,14 @@ public partial class Subscription : ObservableObject
     /// </summary>
     public string? LastMessageId { get; set; }
 
+    /// <summary>
+    /// Server time (unix seconds) of the newest message received on this subscription.
+    /// A replayed message older than this was already received here, so if it is no
+    /// longer in history the user deleted or cleared it (or it was trimmed). Reset with
+    /// <see cref="LastMessageId"/>.
+    /// </summary>
+    public long LastMessageTime { get; set; }
+
     // --- Runtime-only state (not persisted) ---
 
     [ObservableProperty]

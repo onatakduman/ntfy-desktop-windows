@@ -256,6 +256,7 @@ public partial class SubscribeDialogViewModel : ObservableObject
             {
                 // The resume marker belongs to the old topic/server.
                 existing.LastMessageId = null;
+                existing.LastMessageTime = 0;
             }
             existing.ServerUrl = _pendingServer;
             existing.Topic = _pendingTopic;
