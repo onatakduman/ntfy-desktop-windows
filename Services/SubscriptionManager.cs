@@ -10,7 +10,9 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.UI.Dispatching;
+using Microsoft.Windows.System.Power;
 using NtfyDesktop.Models;
+using Windows.Networking.Connectivity;
 
 namespace NtfyDesktop.Services;
 
@@ -55,6 +57,9 @@ public sealed class SubscriptionManager
     private readonly List<NtfyMessage> _heldMessages = new();
 
     private CancellationTokenSource? _saveDebounce;
+    private CancellationTokenSource? _reconnectDebounce;
+    private readonly object _reconnectGate = new();
+    private bool _monitoringConnectivity;
     private int _maxHistory = 1000;
 
     public SubscriptionManager(PersistenceService persistence, DispatcherQueue dispatcher)
@@ -105,6 +110,7 @@ public sealed class SubscriptionManager
         }
 
         StartAll();
+        StartConnectivityMonitoring();
     }
 
     public void UpdateMaxHistory(int maxHistory)
@@ -167,6 +173,119 @@ public sealed class SubscriptionManager
             cts.Cancel();
         }
         _running.Clear();
+    }
+
+    /// <summary>
+    /// Drops every running connection and opens a fresh one, resuming from each
+    /// subscription's last message ID. UI thread. Messages a dropped loop had read but
+    /// not yet recorded are fetched again by the new loop's <c>since=</c> request.
+    /// </summary>
+    public void ReconnectAll()
+    {
+        foreach (var sub in Subscriptions.ToList())
+        {
+            if (_running.ContainsKey(sub.Id))
+            {
+                Stop(sub);
+                Start(sub);
+            }
+        }
+    }
+
+    // --- Sleep/resume and network changes ---
+    //
+    // After the PC wakes or the network changes, the old TCP connection is usually dead
+    // but nothing tells the socket: it would sit "Connected" until the idle watchdog
+    // fires (up to IdleTimeout), and a loop that was backing off after failures while
+    // offline would wait up to 30 s more. Reconnect right away instead.
+
+    private void StartConnectivityMonitoring()
+    {
+        if (_monitoringConnectivity)
+        {
+            return;
+        }
+        _monitoringConnectivity = true;
+
+        try
+        {
+            PowerManager.SystemSuspendStatusChanged += OnSystemSuspendStatusChanged;
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Suspend/resume monitoring unavailable: {ex.Message}");
+        }
+
+        try
+        {
+            NetworkInformation.NetworkStatusChanged += OnNetworkStatusChanged;
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Network change monitoring unavailable: {ex.Message}");
+        }
+    }
+
+    private void OnSystemSuspendStatusChanged(object? sender, object e)
+    {
+        try
+        {
+            var status = PowerManager.SystemSuspendStatus;
+            if (status is SystemSuspendStatus.AutoResume or SystemSuspendStatus.ManualResume)
+            {
+                // Give the network adapter a moment to come back.
+                RequestReconnect(TimeSpan.FromSeconds(3));
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Suspend status check failed: {ex.Message}");
+        }
+    }
+
+    private void OnNetworkStatusChanged(object sender)
+    {
+        try
+        {
+            // Raised for every adapter change (VPN, Wi-Fi roam, virtual switches...),
+            // often several times in a row. Reconnect only once internet is reachable;
+            // while offline the loops fail and back off, and the change that brings the
+            // connection back triggers the reconnect.
+            var level = NetworkInformation.GetInternetConnectionProfile()?.GetNetworkConnectivityLevel();
+            if (level == NetworkConnectivityLevel.InternetAccess)
+            {
+                RequestReconnect(TimeSpan.FromSeconds(2));
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Network status check failed: {ex.Message}");
+        }
+    }
+
+    /// <summary>Coalesces bursts of power/network events into one reconnect. Any thread.</summary>
+    private void RequestReconnect(TimeSpan delay)
+    {
+        CancellationToken token;
+        lock (_reconnectGate)
+        {
+            _reconnectDebounce?.Cancel();
+            _reconnectDebounce = new CancellationTokenSource();
+            token = _reconnectDebounce.Token;
+        }
+
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                await Task.Delay(delay, token).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException)
+            {
+                return; // superseded by a newer event
+            }
+            _dispatcher.TryEnqueue(ReconnectAll);
+        });
     }
 
     private void Start(Subscription sub)
