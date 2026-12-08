@@ -50,6 +50,12 @@
   <data name="NoResultsTitle.Text" xml:space="preserve">
     <value>No results</value>
   </data>
+  <data name="PreviewSoundButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Preview sound</value>
+  </data>
+  <data name="RemoveSoundButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Remove sound</value>
+  </data>
   <data name="Search_NoMatch" xml:space="preserve">
     <value>No messages match “{0}”.</value>
   </data>
@@ -58,6 +64,57 @@
   </data>
   <data name="SearchBox.PlaceholderText" xml:space="preserve">
     <value>Search messages</value>
+  </data>
+  <data name="SettingsAddSound.Content" xml:space="preserve">
+    <value>Add sound…</value>
+  </data>
+  <data name="SettingsCustomSoundsDescription.Text" xml:space="preserve">
+    <value>Any audio file up to 30 seconds. Added sounds appear in the sound menus above.</value>
+  </data>
+  <data name="SettingsCustomSoundsTitle.Text" xml:space="preserve">
+    <value>Custom sounds</value>
+  </data>
+  <data name="SettingsHighSoundDescription.Text" xml:space="preserve">
+    <value>Sound for high and urgent priority messages.</value>
+  </data>
+  <data name="SettingsHighSoundTitle.Text" xml:space="preserve">
+    <value>High priority sound</value>
+  </data>
+  <data name="Sound_Alarm" xml:space="preserve">
+    <value>Alarm (looping)</value>
+  </data>
+  <data name="Sound_Call" xml:space="preserve">
+    <value>Call (looping)</value>
+  </data>
+  <data name="Sound_Default" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="Sound_ErrorImport" xml:space="preserve">
+    <value>Adding the sound failed: {0}</value>
+  </data>
+  <data name="Sound_ErrorTooLong" xml:space="preserve">
+    <value>The sound is {0} seconds long. Notification sounds can be at most 30 seconds.</value>
+  </data>
+  <data name="Sound_ErrorUnreadable" xml:space="preserve">
+    <value>This file isn't an audio file Notidesk can play. Use WAV, MP3, M4A, AAC, WMA or FLAC.</value>
+  </data>
+  <data name="Sound_IM" xml:space="preserve">
+    <value>Instant message</value>
+  </data>
+  <data name="Sound_Mail" xml:space="preserve">
+    <value>Mail</value>
+  </data>
+  <data name="Sound_Reminder" xml:space="preserve">
+    <value>Reminder</value>
+  </data>
+  <data name="Sound_SameAsAbove" xml:space="preserve">
+    <value>Same as above</value>
+  </data>
+  <data name="Sound_Silent" xml:space="preserve">
+    <value>Silent</value>
+  </data>
+  <data name="Sound_SMS" xml:space="preserve">
+    <value>SMS</value>
   </data>
   <data name="Subscribe_Button" xml:space="preserve">
     <value>Subscribe</value>

@@ -50,6 +50,12 @@
   <data name="NoResultsTitle.Text" xml:space="preserve">
     <value>Sonuç yok</value>
   </data>
+  <data name="PreviewSoundButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sesi çal</value>
+  </data>
+  <data name="RemoveSoundButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sesi kaldır</value>
+  </data>
   <data name="Search_NoMatch" xml:space="preserve">
     <value>“{0}” ile eşleşen mesaj yok.</value>
   </data>
@@ -58,6 +64,57 @@
   </data>
   <data name="SearchBox.PlaceholderText" xml:space="preserve">
     <value>Mesajlarda ara</value>
+  </data>
+  <data name="SettingsAddSound.Content" xml:space="preserve">
+    <value>Ses ekle…</value>
+  </data>
+  <data name="SettingsCustomSoundsDescription.Text" xml:space="preserve">
+    <value>En fazla 30 saniyelik herhangi bir ses dosyası. Eklenen sesler yukarıdaki ses menülerinde görünür.</value>
+  </data>
+  <data name="SettingsCustomSoundsTitle.Text" xml:space="preserve">
+    <value>Özel sesler</value>
+  </data>
+  <data name="SettingsHighSoundDescription.Text" xml:space="preserve">
+    <value>Yüksek ve acil öncelikli mesajlar için ses.</value>
+  </data>
+  <data name="SettingsHighSoundTitle.Text" xml:space="preserve">
+    <value>Yüksek öncelik sesi</value>
+  </data>
+  <data name="Sound_Alarm" xml:space="preserve">
+    <value>Alarm (tekrarlanan)</value>
+  </data>
+  <data name="Sound_Call" xml:space="preserve">
+    <value>Arama (tekrarlanan)</value>
+  </data>
+  <data name="Sound_Default" xml:space="preserve">
+    <value>Varsayılan</value>
+  </data>
+  <data name="Sound_ErrorImport" xml:space="preserve">
+    <value>Ses eklenemedi: {0}</value>
+  </data>
+  <data name="Sound_ErrorTooLong" xml:space="preserve">
+    <value>Ses {0} saniye uzunluğunda. Bildirim sesleri en fazla 30 saniye olabilir.</value>
+  </data>
+  <data name="Sound_ErrorUnreadable" xml:space="preserve">
+    <value>Bu dosya Notidesk'in çalabileceği bir ses dosyası değil. WAV, MP3, M4A, AAC, WMA veya FLAC kullanın.</value>
+  </data>
+  <data name="Sound_IM" xml:space="preserve">
+    <value>Anlık mesaj</value>
+  </data>
+  <data name="Sound_Mail" xml:space="preserve">
+    <value>Posta</value>
+  </data>
+  <data name="Sound_Reminder" xml:space="preserve">
+    <value>Anımsatıcı</value>
+  </data>
+  <data name="Sound_SameAsAbove" xml:space="preserve">
+    <value>Yukarıdakiyle aynı</value>
+  </data>
+  <data name="Sound_Silent" xml:space="preserve">
+    <value>Sessiz</value>
+  </data>
+  <data name="Sound_SMS" xml:space="preserve">
+    <value>SMS</value>
   </data>
   <data name="Subscribe_Button" xml:space="preserve">
     <value>Abone ol</value>

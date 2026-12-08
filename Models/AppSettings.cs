@@ -27,9 +27,22 @@ public sealed class AppSettings
 
     /// <summary>
     /// Toast sound key (see <c>NotificationService.Sounds</c>): "Default", "IM",
-    /// "Mail", "Reminder", "SMS", "Alarm", "Call", or "Silent".
+    /// "Mail", "Reminder", "SMS", "Alarm", "Call", "Silent", or "custom:&lt;id&gt;".
     /// </summary>
     public string NotificationSound { get; set; } = "Default";
+
+    /// <summary>
+    /// Sound key for high and urgent priority messages (4-5); null or empty uses
+    /// <see cref="NotificationSound"/> ("Same as above").
+    /// </summary>
+    public string? HighPrioritySound { get; set; }
+
+    /// <summary>Sounds the user added; their keys are "custom:&lt;id&gt;".</summary>
+    public List<CustomSound> CustomSounds { get; set; } = new();
+
+    /// <summary>The sound key to use for a message of this priority.</summary>
+    public string SoundKeyForPriority(int priority) =>
+        priority >= 4 && !string.IsNullOrEmpty(HighPrioritySound) ? HighPrioritySound : NotificationSound;
 
     /// <summary>Only raise a toast for messages with priority &gt;= this value (1-5).</summary>
     public int MinNotificationPriority { get; set; } = 1;
