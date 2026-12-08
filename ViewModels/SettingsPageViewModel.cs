@@ -40,6 +40,7 @@ public partial class SettingsPageViewModel : ObservableObject
         SoundLabels = new ObservableCollection<string>(NotificationService.Sounds.Select(x => x.Label));
         NotificationSoundIndex = IndexOfSoundKey(s.NotificationSound);
         MinPriorityIndex = System.Math.Clamp(s.MinNotificationPriority - 1, 0, 4);
+        MessageOrderIndex = s.NewestFirst ? 0 : 1;
         _loading = false;
 
         RefreshNotificationPermission();
@@ -559,6 +560,21 @@ public partial class SettingsPageViewModel : ObservableObject
         }
         App.Settings.MaxHistory = clamped;
         App.Subscriptions.UpdateMaxHistory(clamped);
+        Persist();
+    }
+
+    /// <summary>0 = Newest on top (default), 1 = Oldest on top.</summary>
+    [ObservableProperty]
+    public partial int MessageOrderIndex { get; set; }
+
+    partial void OnMessageOrderIndexChanged(int value)
+    {
+        if (_loading || value < 0)
+        {
+            return;
+        }
+        App.Settings.NewestFirst = value == 0;
+        App.Main.ApplyMessageOrder();
         Persist();
     }
 

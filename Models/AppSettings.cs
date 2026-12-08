@@ -33,4 +33,10 @@ public sealed class AppSettings
 
     /// <summary>Only raise a toast for messages with priority &gt;= this value (1-5).</summary>
     public int MinNotificationPriority { get; set; } = 1;
+
+    /// <summary>
+    /// Message feed order: newest on top (default, like ntfy's web and Android apps)
+    /// or oldest on top (chat style). Settings files without it get the default.
+    /// </summary>
+    public bool NewestFirst { get; set; } = true;
 }

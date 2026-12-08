@@ -24,6 +24,30 @@ public sealed partial class TopicView : UserControl
     public TopicView()
     {
         InitializeComponent();
+        Loaded += (_, _) =>
+        {
+            ViewModel.ScrollToNewestRequested += ScrollToNewest;
+            if (ViewModel.CurrentMessages.Count > 0)
+            {
+                ScrollToNewest(App.Settings.NewestFirst
+                    ? ViewModel.CurrentMessages[0]
+                    : ViewModel.CurrentMessages[^1]);
+            }
+        };
+        Unloaded += (_, _) => ViewModel.ScrollToNewestRequested -= ScrollToNewest;
+    }
+
+    /// <summary>Keeps the newest message in view (top or bottom, per Settings › Message order).</summary>
+    private void ScrollToNewest(NtfyMessage message)
+    {
+        // Let the list realize the rebuilt items first.
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        {
+            if (ViewModel.CurrentMessages.Contains(message))
+            {
+                MessagesList.ScrollIntoView(message);
+            }
+        });
     }
 
     // --- Top app bar actions ---
