@@ -251,7 +251,7 @@ public sealed class NtfyAttachment
     public long? Size { get; set; }
 }
 
-/// <summary>An action button attached to a message (view/http/broadcast).</summary>
+/// <summary>An action button attached to a message (view/http/copy/broadcast).</summary>
 public sealed class NtfyAction
 {
     [JsonPropertyName("id")]
@@ -275,6 +275,10 @@ public sealed class NtfyAction
 
     [JsonPropertyName("clear")]
     public bool Clear { get; set; }
+
+    /// <summary>Text placed on the clipboard by "copy" actions.</summary>
+    [JsonPropertyName("value")]
+    public string? Value { get; set; }
 
     /// <summary>Request headers for "http" actions (e.g. Authorization).</summary>
     [JsonPropertyName("headers")]

@@ -1,6 +1,6 @@
 using System;
 using System.Diagnostics;
-using System.Net.Http;
+using System.Linq;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
@@ -74,63 +74,16 @@ public sealed partial class TopicView : UserControl
             return;
         }
 
-        switch (action.Action?.ToLowerInvariant())
-        {
-            case "view":
-                if (!string.IsNullOrWhiteSpace(action.Url))
-                {
-                    OpenUrl(action.Url);
-                }
-                break;
-            case "http":
-                await ExecuteHttpActionAsync(action);
-                break;
-            default:
-                // "broadcast" is Android-only; nothing meaningful to do on desktop.
-                break;
-        }
-    }
-
-    private static readonly HttpClient ActionClient = new() { Timeout = TimeSpan.FromSeconds(30) };
-
-    private static async System.Threading.Tasks.Task ExecuteHttpActionAsync(NtfyAction action)
-    {
-        if (!Uri.TryCreate(action.Url, UriKind.Absolute, out var uri) || !UrlLauncher.IsWeb(uri))
-        {
-            return;
-        }
-
         try
         {
-            var method = string.IsNullOrWhiteSpace(action.Method) ? "POST" : action.Method!.ToUpperInvariant();
-            using var request = new HttpRequestMessage(new HttpMethod(method), uri);
-            if (!string.IsNullOrEmpty(action.Body))
-            {
-                request.Content = new StringContent(action.Body);
-            }
-
-            // ntfy http actions may carry headers (e.g. Authorization for the target API);
-            // they used to be dropped, so authenticated actions always failed.
-            if (action.Headers is not null)
-            {
-                foreach (var (name, value) in action.Headers)
-                {
-                    if (!request.Headers.TryAddWithoutValidation(name, value))
-                    {
-                        // Content headers (Content-Type, ...) belong on the content.
-                        request.Content ??= new StringContent(string.Empty);
-                        request.Content.Headers.Remove(name);
-                        request.Content.Headers.TryAddWithoutValidation(name, value);
-                    }
-                }
-            }
-
-            using var response = await ActionClient.SendAsync(request);
-            Debug.WriteLine($"HTTP action '{action.Label}' -> {(int)response.StatusCode}");
+            // The button's DataContext is the action; find the message that owns it
+            // (needed for "clear", which removes the message's toast).
+            var message = App.Subscriptions.Messages.FirstOrDefault(m => m.Actions?.Contains(action) == true);
+            await ActionRunner.RunAsync(message, action);
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"HTTP action failed: {ex.Message}");
+            Debug.WriteLine($"Action failed: {ex.Message}");
         }
     }
 

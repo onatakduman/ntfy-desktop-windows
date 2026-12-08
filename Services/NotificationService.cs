@@ -1,7 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
 using System.Runtime.InteropServices;
 using Microsoft.Windows.AppNotifications;
 using Microsoft.Windows.AppNotifications.Builder;
@@ -23,6 +26,9 @@ public sealed class NotificationService
     private const uint SND_ASYNC = 0x0001;
     private const uint SND_FILENAME = 0x00020000;
     private const uint SND_NODEFAULT = 0x0002;
+
+    private const string ActionArg = "action";
+    private const string MessageArg = "msg";
 
     private bool _registered;
 
@@ -119,21 +125,28 @@ public sealed class NotificationService
                 builder.SetInlineImage(message.AttachmentUri!);
             }
 
-            // "view" action buttons open their URL directly.
+            // Action buttons. "view" opens its URL straight from the toast; "http" and
+            // "copy" come back to the app (OnNotificationInvoked) with the message ID and
+            // action index, and run there. ntfy allows at most 3 actions per message.
             var count = 0;
             if (message.HasActions)
             {
-                foreach (var action in message.Actions!)
+                for (var i = 0; i < message.Actions!.Count && count < 3; i++)
                 {
-                    if (count >= 3)
+                    var action = message.Actions[i];
+                    var label = string.IsNullOrWhiteSpace(action.Label) ? "Open" : action.Label!;
+                    switch (action.Action?.Trim().ToLowerInvariant())
                     {
-                        break;
-                    }
-                    if (string.Equals(action.Action, "view", StringComparison.OrdinalIgnoreCase) &&
-                        UrlLauncher.ToSafeUri(action.Url) is { } aUri)
-                    {
-                        builder.AddButton(new AppNotificationButton(action.Label ?? "Open").SetInvokeUri(aUri));
-                        count++;
+                        case "view" when UrlLauncher.ToSafeUri(action.Url) is { } aUri:
+                            builder.AddButton(new AppNotificationButton(label).SetInvokeUri(aUri));
+                            count++;
+                            break;
+                        case "http" or "copy" when !string.IsNullOrEmpty(message.Id):
+                            builder.AddButton(new AppNotificationButton(label)
+                                .AddArgument(ActionArg, i.ToString(CultureInfo.InvariantCulture))
+                                .AddArgument(MessageArg, message.Id));
+                            count++;
+                            break;
                     }
                 }
             }
@@ -149,6 +162,12 @@ public sealed class NotificationService
             builder.AddArgument("topic", message.Topic);
 
             var notification = builder.BuildNotification();
+
+            // Lets an action with "clear" remove this toast from Action Center.
+            if (!string.IsNullOrEmpty(message.Id) && message.Id.Length <= 64)
+            {
+                notification.Tag = message.Id;
+            }
 
             if (message.Priority <= 2)
             {
@@ -279,20 +298,95 @@ public sealed class NotificationService
     private void OnNotificationInvoked(AppNotificationManager sender, AppNotificationActivatedEventArgs args) =>
         HandleActivation(args);
 
+    /// <summary>True when the toast activation came from an "http"/"copy" button (no window needed).</summary>
+    public static bool IsActionButton(AppNotificationActivatedEventArgs args) =>
+        args.Arguments.ContainsKey(ActionArg) && args.Arguments.ContainsKey(MessageArg);
+
     /// <summary>
-    /// Handles a click on one of our toasts: brings the window to the front and
-    /// opens the message's click URL. Called for clicks while the app is running
+    /// Handles a click on one of our toasts: a body click brings the window to the
+    /// front and opens the message's click URL; an "http"/"copy" button runs that
+    /// action without showing the window. Called for clicks while the app is running
     /// (<see cref="AppNotificationManager.NotificationInvoked"/>) and, from
     /// <c>App.OnLaunched</c>, when the click is what started the app.
     /// </summary>
     public void HandleActivation(AppNotificationActivatedEventArgs args)
     {
+        if (IsActionButton(args))
+        {
+            var messageId = args.Arguments[MessageArg];
+            var index = args.Arguments[ActionArg];
+            App.DispatcherQueue?.TryEnqueue(() => RunToastAction(messageId, index));
+            return;
+        }
+
         // Bring the app to the foreground on any toast body click.
         App.DispatcherQueue?.TryEnqueue(() => App.ShowMainWindow());
 
         if (args.Arguments.TryGetValue("click", out var url) && !string.IsNullOrWhiteSpace(url))
         {
             UrlLauncher.Open(url);
+        }
+    }
+
+    /// <summary>Runs a toast's "http"/"copy" button. UI thread.</summary>
+    private static async void RunToastAction(string messageId, string index)
+    {
+        try
+        {
+            // The action's details (URL, headers, body) are looked up in history rather
+            // than carried in the toast, so header secrets never land in Action Center.
+            var message = App.Subscriptions.Messages.FirstOrDefault(m => m.Id == messageId);
+            if (message?.Actions is not { } actions ||
+                !int.TryParse(index, NumberStyles.Integer, CultureInfo.InvariantCulture, out var i) ||
+                i < 0 || i >= actions.Count)
+            {
+                Debug.WriteLine($"Toast action {index} of message {messageId} not found");
+                return;
+            }
+            await ActionRunner.RunAsync(message, actions[i]);
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Toast action failed: {ex.Message}");
+        }
+    }
+
+    /// <summary>Removes a message's toast from Action Center (ntfy "clear").</summary>
+    public async Task RemoveAsync(string messageId)
+    {
+        if (!_registered || string.IsNullOrEmpty(messageId))
+        {
+            return;
+        }
+        try
+        {
+            await AppNotificationManager.Default.RemoveByTagAsync(messageId);
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Removing toast failed: {ex.Message}");
+        }
+    }
+
+    /// <summary>A plain, silent informational toast (e.g. an action that failed).</summary>
+    public void ShowInfo(string title, string text)
+    {
+        if (!_registered)
+        {
+            return;
+        }
+        try
+        {
+            var notification = new AppNotificationBuilder()
+                .AddText(title)
+                .AddText(text)
+                .MuteAudio()
+                .BuildNotification();
+            AppNotificationManager.Default.Show(notification);
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Show info toast failed: {ex.Message}");
         }
     }
 }

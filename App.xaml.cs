@@ -105,11 +105,17 @@ public partial class App : Application
 
         Window = new MainWindow();
 
-        if (activation?.Kind == ExtendedActivationKind.StartupTask)
+        var toastArgs = activation?.Kind == ExtendedActivationKind.AppNotification
+            ? activation!.Data as AppNotificationActivatedEventArgs
+            : null;
+
+        if (activation?.Kind == ExtendedActivationKind.StartupTask ||
+            (toastArgs is not null && NotificationService.IsActionButton(toastArgs)))
         {
-            // Started at sign-in ("Start with Windows"): stay in the tray. The tray
-            // icon exists already (MainWindow creates it up front) and streaming runs;
-            // the window appears on a tray click, a toast click or "Open".
+            // Started at sign-in ("Start with Windows"), or by an "http"/"copy" toast
+            // button: stay in the tray. The tray icon exists already (MainWindow
+            // creates it up front) and streaming runs; the window appears on a tray
+            // click, a toast click or "Open".
         }
         else
         {
@@ -118,8 +124,7 @@ public partial class App : Application
 
         // A toast click that launched the app isn't raised as NotificationInvoked;
         // handle it here so its click URL still opens.
-        if (activation?.Kind == ExtendedActivationKind.AppNotification &&
-            activation.Data is AppNotificationActivatedEventArgs toastArgs)
+        if (toastArgs is not null)
         {
             Notifications.HandleActivation(toastArgs);
         }
