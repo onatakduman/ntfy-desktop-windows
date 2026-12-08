@@ -135,6 +135,7 @@ public partial class MainViewModel : ObservableObject
             value.UnreadCount = 0;
             ShowSettings = false; // selecting a topic leaves the Settings pane
         }
+        UpdateUnreadIndicator();
         RebuildCurrentMessages(scrollToNewest: true);
         OnPropertyChanged(nameof(IsAllSelected));
         OnPropertyChanged(nameof(SelectedSubscription));
@@ -220,6 +221,7 @@ public partial class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(ShowEmptyTopic));
         OnPropertyChanged(nameof(ShowNoResults));
         OnPropertyChanged(nameof(SelectedSubtitle));
+        UpdateUnreadIndicator();
     }
 
     /// <summary>Inserts the "Subscribed topics" header after "All" if it isn't present.</summary>
@@ -261,9 +263,10 @@ public partial class MainViewModel : ObservableObject
 
     private void OnMessageReceived(NtfyMessage message)
     {
-        // Bump the unread badge for topics that aren't currently being viewed.
-        // Messages we published ourselves are never "unread".
-        if (message.IsOwn || IsAllSelected)
+        // Bump the unread badge for topics that aren't currently being viewed. While
+        // the window is hidden nothing is being viewed, so the selected topic counts
+        // too. Messages we published ourselves are never "unread".
+        if (message.IsOwn || (_windowShown && IsAllSelected))
         {
             return;
         }
@@ -272,10 +275,42 @@ public partial class MainViewModel : ObservableObject
             if (entry.Subscription is { } sub &&
                 sub.Topic == message.Topic &&
                 ServerCredential.SameServer(sub.ServerUrl, message.ServerUrl) &&
-                entry != SelectedEntry)
+                (entry != SelectedEntry || !_windowShown))
             {
                 entry.UnreadCount++;
             }
+        }
+        UpdateUnreadIndicator();
+    }
+
+    private bool _windowShown = true;
+    private bool _anyUnread;
+
+    /// <summary>Raised with true while any topic has unread messages (drives the tray dot).</summary>
+    public event System.Action<bool>? UnreadIndicatorChanged;
+
+    /// <summary>Called by the window when it is shown or hidden to the tray.</summary>
+    public void SetWindowShown(bool shown)
+    {
+        if (_windowShown == shown)
+        {
+            return;
+        }
+        _windowShown = shown;
+        if (shown && SelectedEntry is { IsTopic: true } entry)
+        {
+            entry.UnreadCount = 0;
+        }
+        UpdateUnreadIndicator();
+    }
+
+    private void UpdateUnreadIndicator()
+    {
+        var any = Entries.Any(en => en.UnreadCount > 0);
+        if (any != _anyUnread)
+        {
+            _anyUnread = any;
+            UnreadIndicatorChanged?.Invoke(any);
         }
     }
 

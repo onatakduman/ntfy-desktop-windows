@@ -105,6 +105,24 @@ public sealed partial class MainWindow : Window
 
         AppWindow.Closing += AppWindow_Closing;
 
+        // Messages for the selected topic only count as unread while the window
+        // is hidden (closed to the tray); showing it again marks them read.
+        AppWindow.Changed += (sender, args) =>
+        {
+            if (args.DidVisibilityChange)
+            {
+                ViewModel.SetWindowShown(sender.IsVisible);
+            }
+        };
+        Activated += (_, args) =>
+        {
+            if (args.WindowActivationState != WindowActivationState.Deactivated)
+            {
+                ViewModel.SetWindowShown(true);
+            }
+        };
+        ViewModel.SetWindowShown(AppWindow.IsVisible);
+
         // Clicking the topic that is already selected doesn't change the selection,
         // so it never left the Settings pane. Listen for taps (handled ones too, since
         // the list item handles them) and leave Settings explicitly.
@@ -336,10 +354,12 @@ public sealed partial class MainWindow : Window
     {
         TrayIcon.LeftClickCommand = ShowCommand;
 
-        if (AppIcon.LoadTrayIcon() is { } icon)
+        _trayIcon = AppIcon.LoadTrayIcon();
+        if (_trayIcon is not null)
         {
-            TrayIcon.Icon = icon;
+            TrayIcon.Icon = _trayIcon;
         }
+        ViewModel.UnreadIndicatorChanged += SetTrayUnread;
 
         try
         {
@@ -349,6 +369,36 @@ public sealed partial class MainWindow : Window
         {
             // Not fatal: the control retries when the window content loads.
             Debug.WriteLine($"Creating the tray icon failed: {ex}");
+        }
+    }
+
+    private System.Drawing.Icon? _trayIcon;
+    private System.Drawing.Icon? _trayIconUnread;
+    private bool _trayShowsUnread;
+
+    /// <summary>Puts a red dot on the tray icon while any topic has unread messages.</summary>
+    private void SetTrayUnread(bool unread)
+    {
+        if (unread == _trayShowsUnread || _trayIcon is null)
+        {
+            return;
+        }
+        if (unread)
+        {
+            _trayIconUnread ??= AppIcon.WithUnreadDot(_trayIcon);
+            if (_trayIconUnread is null)
+            {
+                return;
+            }
+        }
+        _trayShowsUnread = unread;
+        try
+        {
+            TrayIcon.Icon = unread ? _trayIconUnread : _trayIcon;
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Updating the tray icon failed: {ex}");
         }
     }
 
