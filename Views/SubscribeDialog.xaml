@@ -6,9 +6,11 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:helpers="using:NtfyDesktop.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:NtfyDesktop.ViewModels"
     Title="{x:Bind ViewModel.DialogTitle}"
     DefaultButton="Primary"
     PrimaryButtonText="{x:Bind ViewModel.PrimaryButtonText}"
+    x:Uid="SubscribeDialog"
     SecondaryButtonText="Cancel"
     mc:Ignorable="d">
 
@@ -37,6 +39,13 @@
                     Command="{x:Bind ViewModel.GenerateNameCommand}"
                     Content="Generate name" />
             </Grid>
+
+            <TextBox
+                x:Uid="SubscribeDisplayName"
+                AutomationProperties.AutomationId="EditDisplayName"
+                Header="Display name (optional)"
+                PlaceholderText="{x:Bind ViewModel.Topic, Mode=OneWay}"
+                Text="{x:Bind ViewModel.DisplayName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
             <!--  Server / account picker: ntfy.sh, a saved account, or another server.  -->
             <ComboBox
@@ -83,6 +92,119 @@
                 Header="Password"
                 Password="{x:Bind ViewModel.Password, Mode=TwoWay}"
                 Visibility="{x:Bind helpers:XamlHelpers.BoolToVisibility(ViewModel.ShowUserPassFields), Mode=OneWay}" />
+
+            <CheckBox
+                x:Uid="SubscribeMute"
+                AutomationProperties.AutomationId="EditMute"
+                Content="Mute notifications"
+                IsChecked="{x:Bind ViewModel.IsMuted, Mode=TwoWay}" />
+
+            <!--  Appearance: the topic's avatar in the sidebar and on cards.  -->
+            <StackPanel Spacing="8">
+                <TextBlock
+                    x:Uid="AppearanceHeader"
+                    Style="{StaticResource BodyStrongTextBlockStyle}"
+                    Text="Appearance" />
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Grid
+                        Width="40"
+                        Height="40"
+                        Background="{x:Bind ViewModel.PreviewBrush, Mode=OneWay}"
+                        CornerRadius="20">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="18"
+                            FontWeight="SemiBold"
+                            Foreground="White"
+                            Text="{x:Bind ViewModel.PreviewLetter, Mode=OneWay}"
+                            Visibility="{x:Bind helpers:XamlHelpers.InvertBoolToVisibility(ViewModel.ShowPreviewGlyph), Mode=OneWay}" />
+                        <FontIcon
+                            FontSize="18"
+                            Foreground="White"
+                            Glyph="{x:Bind ViewModel.PreviewGlyph, Mode=OneWay}"
+                            Visibility="{x:Bind helpers:XamlHelpers.BoolToVisibility(ViewModel.ShowPreviewGlyph), Mode=OneWay}" />
+                    </Grid>
+                    <Button
+                        x:Name="ChooseIconButton"
+                        x:Uid="AppearanceChooseIcon"
+                        VerticalAlignment="Center"
+                        AutomationProperties.AutomationId="ChooseIconButton"
+                        Content="Choose icon…">
+                        <Button.Flyout>
+                            <Flyout x:Name="IconFlyout">
+                                <GridView
+                                    Width="240"
+                                    IsItemClickEnabled="True"
+                                    ItemClick="Icon_ItemClick"
+                                    ItemsSource="{x:Bind ViewModel.IconChoices}"
+                                    SelectedIndex="{x:Bind ViewModel.SelectedIconIndex, Mode=OneWay}"
+                                    SelectionMode="Single">
+                                    <GridView.ItemContainerStyle>
+                                        <Style BasedOn="{StaticResource DefaultGridViewItemStyle}" TargetType="GridViewItem">
+                                            <Setter Property="Margin" Value="2" />
+                                            <Setter Property="MinWidth" Value="0" />
+                                            <Setter Property="MinHeight" Value="0" />
+                                        </Style>
+                                    </GridView.ItemContainerStyle>
+                                    <GridView.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:IconChoice">
+                                            <Grid
+                                                Width="32"
+                                                Height="32"
+                                                AutomationProperties.Name="{x:Bind Name}"
+                                                ToolTipService.ToolTip="{x:Bind Name}">
+                                                <TextBlock
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    FontWeight="SemiBold"
+                                                    Text="{x:Bind Letter, Mode=OneWay}"
+                                                    Visibility="{x:Bind helpers:XamlHelpers.BoolToVisibility(IsLetter)}" />
+                                                <FontIcon
+                                                    FontSize="16"
+                                                    Glyph="{x:Bind Glyph}"
+                                                    Visibility="{x:Bind helpers:XamlHelpers.InvertBoolToVisibility(IsLetter)}" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </GridView.ItemTemplate>
+                                </GridView>
+                            </Flyout>
+                        </Button.Flyout>
+                    </Button>
+                </StackPanel>
+                <GridView
+                    AutomationProperties.AutomationId="ColorPicker"
+                    ItemsSource="{x:Bind ViewModel.ColorChoices}"
+                    SelectedIndex="{x:Bind ViewModel.SelectedColorIndex, Mode=TwoWay}"
+                    SelectionMode="Single">
+                    <GridView.ItemContainerStyle>
+                        <Style BasedOn="{StaticResource DefaultGridViewItemStyle}" TargetType="GridViewItem">
+                            <Setter Property="Margin" Value="1" />
+                            <Setter Property="MinWidth" Value="0" />
+                            <Setter Property="MinHeight" Value="0" />
+                        </Style>
+                    </GridView.ItemContainerStyle>
+                    <GridView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ColorChoice">
+                            <Grid
+                                Width="28"
+                                Height="28"
+                                AutomationProperties.Name="{x:Bind Name}"
+                                ToolTipService.ToolTip="{x:Bind Name}">
+                                <Ellipse
+                                    Width="20"
+                                    Height="20"
+                                    Fill="{x:Bind Brush, Mode=OneWay}" />
+                                <FontIcon
+                                    FontSize="10"
+                                    Foreground="White"
+                                    Glyph="&#xE790;"
+                                    Visibility="{x:Bind helpers:XamlHelpers.BoolToVisibility(IsAuto)}" />
+                            </Grid>
+                        </DataTemplate>
+                    </GridView.ItemTemplate>
+                </GridView>
+            </StackPanel>
 
             <InfoBar
                 IsClosable="False"

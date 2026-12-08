@@ -35,6 +35,15 @@ public sealed partial class SubscribeDialog : ContentDialog
         }
     }
 
+    private void Icon_ItemClick(object sender, ItemClickEventArgs e)
+    {
+        if (e.ClickedItem is IconChoice choice)
+        {
+            ViewModel.SelectedIconIndex = ViewModel.IconChoices.IndexOf(choice);
+        }
+        IconFlyout.Hide();
+    }
+
     private async void OnClosed(ContentDialog sender, ContentDialogClosedEventArgs args)
     {
         if (_commit)

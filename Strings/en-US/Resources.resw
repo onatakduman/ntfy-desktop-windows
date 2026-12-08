@@ -32,6 +32,21 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="Appearance_AutomaticColor" xml:space="preserve">
+    <value>Automatic color</value>
+  </data>
+  <data name="Appearance_FirstLetter" xml:space="preserve">
+    <value>First letter</value>
+  </data>
+  <data name="AppearanceChooseIcon.Content" xml:space="preserve">
+    <value>Choose icon…</value>
+  </data>
+  <data name="AppearanceHeader.Text" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
   <data name="NoResultsTitle.Text" xml:space="preserve">
     <value>No results</value>
   </data>
@@ -43,5 +58,41 @@
   </data>
   <data name="SearchBox.PlaceholderText" xml:space="preserve">
     <value>Search messages</value>
+  </data>
+  <data name="Subscribe_Button" xml:space="preserve">
+    <value>Subscribe</value>
+  </data>
+  <data name="Subscribe_EditTitle" xml:space="preserve">
+    <value>Edit topic</value>
+  </data>
+  <data name="Subscribe_ErrorDuplicate" xml:space="preserve">
+    <value>You are already subscribed to this topic.</value>
+  </data>
+  <data name="Subscribe_ErrorServerUrl" xml:space="preserve">
+    <value>Server URL must start with http:// or https://.</value>
+  </data>
+  <data name="Subscribe_ErrorTopicChars" xml:space="preserve">
+    <value>Topic names can only contain letters, numbers, - and _ (max. 64 characters).</value>
+  </data>
+  <data name="Subscribe_ErrorTopicRequired" xml:space="preserve">
+    <value>Topic is required.</value>
+  </data>
+  <data name="Subscribe_OtherServer" xml:space="preserve">
+    <value>Use another server…</value>
+  </data>
+  <data name="Subscribe_Title" xml:space="preserve">
+    <value>Subscribe to topic</value>
+  </data>
+  <data name="SubscribeDialog.SecondaryButtonText" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="SubscribeDisplayName.Header" xml:space="preserve">
+    <value>Display name (optional)</value>
+  </data>
+  <data name="SubscribeMute.Content" xml:space="preserve">
+    <value>Mute notifications</value>
+  </data>
+  <data name="TopicMenuEdit.Text" xml:space="preserve">
+    <value>Edit topic…</value>
   </data>
 </root>

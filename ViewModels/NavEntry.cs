@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI;
 using Microsoft.UI.Xaml.Media;
 using NtfyDesktop.Models;
+using NtfyDesktop.Services;
 using Windows.UI;
 
 namespace NtfyDesktop.ViewModels;
@@ -80,34 +81,17 @@ public partial class NavEntry : ObservableObject
         }
     }
 
-    /// <summary>Uppercase first letter of the topic, for the avatar circle.</summary>
-    public string AvatarLetter =>
-        string.IsNullOrEmpty(Subscription?.Topic) ? "#" : Subscription!.Topic.Substring(0, 1).ToUpperInvariant();
+    /// <summary>First letter of the topic's name, for the avatar when it has no icon.</summary>
+    public string AvatarLetter => TopicLook.Letter(Subscription?.DisplayLabel);
 
-    /// <summary>A stable colour derived from the topic name (ntfy-style coloured avatars).</summary>
-    public Brush AvatarBrush
-    {
-        get
-        {
-            if (Subscription is null)
-            {
-                return new SolidColorBrush(ColorFromHex("#33A474"));
-            }
-            // Deterministic hue from the topic string.
-            var hash = 0;
-            foreach (var c in Subscription.Topic)
-            {
-                hash = c + ((hash << 5) - hash);
-            }
-            var palette = new[]
-            {
-                "#E5634D", "#E59A3F", "#4F9D69", "#3F7FE5", "#8A5CD1",
-                "#D14F9D", "#3FB6C2", "#C2A33F", "#6C7BD1", "#4FB07A",
-            };
-            var color = palette[Math.Abs(hash) % palette.Length];
-            return new SolidColorBrush(ColorFromHex(color));
-        }
-    }
+    /// <summary>The avatar's icon glyph: the topic's chosen icon, or empty for its letter.</summary>
+    public string AvatarGlyph =>
+        Subscription is null ? "\uE8BD" : TopicLook.GlyphFor(Subscription.Symbol) ?? string.Empty;
+
+    public bool ShowAvatarGlyph => AvatarGlyph.Length > 0;
+
+    /// <summary>The topic's colour: chosen, or derived from the topic name (ntfy-style).</summary>
+    public Brush AvatarBrush => TopicLook.BrushFor(Subscription);
 
     public bool IsMuted => Subscription?.IsMuted ?? false;
 
@@ -139,13 +123,15 @@ public partial class NavEntry : ObservableObject
                 OnPropertyChanged(nameof(StatusBrush));
                 break;
             case nameof(Subscription.Topic):
-                OnPropertyChanged(nameof(Title));
-                OnPropertyChanged(nameof(AvatarLetter));
-                OnPropertyChanged(nameof(AvatarBrush));
-                break;
             case nameof(Subscription.Label):
             case nameof(Subscription.DisplayLabel):
+            case nameof(Subscription.Symbol):
+            case nameof(Subscription.ColorHex):
                 OnPropertyChanged(nameof(Title));
+                OnPropertyChanged(nameof(AvatarLetter));
+                OnPropertyChanged(nameof(AvatarGlyph));
+                OnPropertyChanged(nameof(ShowAvatarGlyph));
+                OnPropertyChanged(nameof(AvatarBrush));
                 break;
             case nameof(Subscription.ServerUrl):
                 OnPropertyChanged(nameof(Subtitle));
