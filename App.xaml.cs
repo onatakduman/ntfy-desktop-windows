@@ -169,7 +169,7 @@ public partial class App : Application
             }
         }
 
-        Notifications.Show(message);
+        _ = Notifications.ShowAsync(message);
     }
 
     /// <summary>Brings the main window to the foreground (from a tray click or toast).</summary>

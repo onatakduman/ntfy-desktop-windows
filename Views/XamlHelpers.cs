@@ -1,7 +1,12 @@
 using System;
+using System.Diagnostics;
+using System.Runtime.InteropServices.WindowsRuntime;
+using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Imaging;
+using NtfyDesktop.Services;
+using Windows.Storage.Streams;
 
 namespace NtfyDesktop.Views;
 
@@ -48,6 +53,48 @@ public static class XamlHelpers
     public static InfoBarSeverity ErrorToSeverity(bool isError) =>
         isError ? InfoBarSeverity.Error : InfoBarSeverity.Success;
 
-    /// <summary>Builds a BitmapImage from a URI for binding to Image.Source (null-safe).</summary>
-    public static BitmapImage? ImageFromUri(Uri? uri) => uri is null ? null : new BitmapImage(uri);
+    /// <summary>
+    /// Image source for a message's attachment or icon (null-safe). Images on the
+    /// message's own server are downloaded with the subscription's credentials, so
+    /// previews work on protected servers; anything else loads without credentials.
+    /// </summary>
+    public static BitmapImage? MessageImage(string serverUrl, string topic, Uri? uri)
+    {
+        if (uri is null)
+        {
+            return null;
+        }
+
+        var auth = App.Subscriptions.GetImageAuthorization(serverUrl, topic, uri);
+        if (auth is null)
+        {
+            return new BitmapImage(uri);
+        }
+
+        var image = new BitmapImage();
+        _ = LoadWithAuthAsync(image, uri, auth);
+        return image;
+    }
+
+    private const long MaxPreviewBytes = 15 * 1024 * 1024;
+
+    private static async Task LoadWithAuthAsync(BitmapImage image, Uri uri, string auth)
+    {
+        try
+        {
+            var bytes = await ImageLoader.DownloadAsync(uri, auth, MaxPreviewBytes);
+            if (bytes is null)
+            {
+                return;
+            }
+            using var stream = new InMemoryRandomAccessStream();
+            await stream.WriteAsync(bytes.AsBuffer());
+            stream.Seek(0);
+            await image.SetSourceAsync(stream);
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Image preview failed: {ex.Message}");
+        }
+    }
 }

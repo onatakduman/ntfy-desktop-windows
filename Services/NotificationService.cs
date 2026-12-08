@@ -92,7 +92,7 @@ public sealed class NotificationService
     /// Builds and shows a toast for the given message, applying the configured
     /// sound, priority emphasis, icon/image, and action buttons.
     /// </summary>
-    public void Show(NtfyMessage message)
+    public async Task ShowAsync(NtfyMessage message)
     {
         if (!_registered)
         {
@@ -116,13 +116,13 @@ public sealed class NotificationService
 
             // Icon as the app-logo override; image attachments as an inline image.
             // Only web images: these URLs come from whoever published the message.
-            if (UrlLauncher.IsWeb(message.IconUri))
+            if (await ToastImageAsync(message, message.IconUri) is { } icon)
             {
-                builder.SetAppLogoOverride(message.IconUri!, AppNotificationImageCrop.Circle);
+                builder.SetAppLogoOverride(icon, AppNotificationImageCrop.Circle);
             }
-            if (message.HasImageAttachment && UrlLauncher.IsWeb(message.AttachmentUri))
+            if (message.HasImageAttachment && await ToastImageAsync(message, message.AttachmentUri) is { } image)
             {
-                builder.SetInlineImage(message.AttachmentUri!);
+                builder.SetInlineImage(image);
             }
 
             // Action buttons. "view" opens its URL straight from the toast; "http" and
@@ -184,6 +184,82 @@ public sealed class NotificationService
         catch (Exception ex)
         {
             Debug.WriteLine($"Show notification failed: {ex.Message}");
+        }
+    }
+
+    /// <summary>Largest image Windows shows in a toast.</summary>
+    private const long MaxToastImageBytes = 3 * 1024 * 1024;
+
+    private const string ToastImageFolder = "ToastImages";
+
+    /// <summary>
+    /// The image URI to put in a toast, or null. Public images are fetched by Windows
+    /// itself (needs the internetClient capability). Images on the message's own
+    /// protected server are downloaded here with the subscription's credentials, which
+    /// Windows can't send, and handed over as a local file.
+    /// </summary>
+    private static async Task<Uri?> ToastImageAsync(NtfyMessage message, Uri? uri)
+    {
+        if (uri is null || !UrlLauncher.IsWeb(uri))
+        {
+            return null;
+        }
+
+        var auth = App.Subscriptions.GetImageAuthorization(message.ServerUrl, message.Topic, uri);
+        if (auth is null)
+        {
+            return uri;
+        }
+
+        try
+        {
+            // Don't hold the toast back long for a slow image.
+            using var timeout = new System.Threading.CancellationTokenSource(TimeSpan.FromSeconds(10));
+            var bytes = await ImageLoader.DownloadAsync(uri, auth, MaxToastImageBytes, timeout.Token);
+            if (bytes is null)
+            {
+                return null;
+            }
+
+            var folder = Path.Combine(Windows.Storage.ApplicationData.Current.LocalFolder.Path, ToastImageFolder);
+            Directory.CreateDirectory(folder);
+            DeleteOldToastImages(folder);
+
+            var hash = Convert.ToHexString(
+                System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(uri.AbsoluteUri)))[..32];
+            var ext = Path.GetExtension(uri.AbsolutePath).ToLowerInvariant();
+            if (ext is not (".png" or ".jpg" or ".jpeg" or ".gif" or ".bmp"))
+            {
+                ext = ".png"; // Windows reads the actual format from the content
+            }
+            var name = hash + ext;
+            await File.WriteAllBytesAsync(Path.Combine(folder, name), bytes);
+            return new Uri($"ms-appdata:///local/{ToastImageFolder}/{name}");
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Toast image failed: {ex.Message}");
+            return null;
+        }
+    }
+
+    /// <summary>Toast images are only needed while the toast is around; drop day-old ones.</summary>
+    private static void DeleteOldToastImages(string folder)
+    {
+        try
+        {
+            var cutoff = DateTime.UtcNow.AddDays(-1);
+            foreach (var file in Directory.EnumerateFiles(folder))
+            {
+                if (File.GetLastWriteTimeUtc(file) < cutoff)
+                {
+                    File.Delete(file);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Cleaning toast images failed: {ex.Message}");
         }
     }
 

@@ -75,6 +75,8 @@
   </Applications>
 
   <Capabilities>
+    <!-- Lets Windows download http(s) images (icons, attachments) shown in toasts. -->
+    <Capability Name="internetClient" />
     <rescap:Capability Name="runFullTrust" />
   </Capabilities>
 </Package>
