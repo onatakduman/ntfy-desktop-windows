@@ -74,6 +74,58 @@ internal static class AppIcon
         return null;
     }
 
+    [DllImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool DestroyIcon(IntPtr hIcon);
+
+    /// <summary>
+    /// A copy of <paramref name="icon"/> with a red dot in the top-right corner, shown
+    /// while a topic has unread messages. A thin transparent ring around the dot keeps
+    /// it readable on both light and dark taskbars. Returns null if drawing fails.
+    /// </summary>
+    public static System.Drawing.Icon? WithUnreadDot(System.Drawing.Icon icon)
+    {
+        try
+        {
+            using var bitmap = icon.ToBitmap();
+            var size = Math.Min(bitmap.Width, bitmap.Height);
+            var dot = Math.Max(5f, size * 0.42f);
+            var ring = Math.Max(1f, size / 16f);
+            var x = bitmap.Width - dot;
+            const float y = 0f;
+
+            using (var g = System.Drawing.Graphics.FromImage(bitmap))
+            {
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                g.CompositingMode = System.Drawing.Drawing2D.CompositingMode.SourceCopy;
+                using (var clear = new System.Drawing.SolidBrush(System.Drawing.Color.Transparent))
+                {
+                    g.FillEllipse(clear, x - ring, y - ring, dot + 2 * ring, dot + 2 * ring);
+                }
+                g.CompositingMode = System.Drawing.Drawing2D.CompositingMode.SourceOver;
+                using var red = new System.Drawing.SolidBrush(System.Drawing.Color.FromArgb(255, 0xE8, 0x11, 0x23));
+                g.FillEllipse(red, x, y, dot, dot);
+            }
+
+            var handle = bitmap.GetHicon();
+            try
+            {
+                using var borrowed = System.Drawing.Icon.FromHandle(handle);
+                // Clone copies the image into a handle the new Icon owns.
+                return (System.Drawing.Icon)borrowed.Clone();
+            }
+            finally
+            {
+                DestroyIcon(handle);
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Tray icon: drawing the unread dot failed: {ex}");
+            return null;
+        }
+    }
+
     private static int SmallIconSize()
     {
         try
