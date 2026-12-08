@@ -133,6 +133,14 @@
                                                 <FontIcon Glyph="&#xE70F;" />
                                             </MenuFlyoutItem.Icon>
                                         </MenuFlyoutItem>
+                                        <MenuFlyoutItem
+                                            x:Uid="TopicMenuConnectAgent"
+                                            Click="ConnectAgentToTopic_Click"
+                                            Text="Connect an agent…">
+                                            <MenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE756;" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
                                         <MenuFlyoutItem Click="SendTest_Click" Text="Send test notification">
                                             <MenuFlyoutItem.Icon>
                                                 <FontIcon Glyph="&#xE724;" />
@@ -234,6 +242,17 @@
                                     Text="Send a message to a topic" />
                             </StackPanel>
                         </Grid>
+                    </Button>
+                    <Button
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Left"
+                        AutomationProperties.AutomationId="ConnectAgentButton"
+                        Click="ConnectAgent_Click"
+                        Style="{StaticResource SubtleButtonStyle}">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <FontIcon FontSize="16" Glyph="&#xE756;" />
+                            <TextBlock x:Uid="SidebarConnectAgent" Text="Connect an agent…" />
+                        </StackPanel>
                     </Button>
                     <Button
                         HorizontalAlignment="Stretch"

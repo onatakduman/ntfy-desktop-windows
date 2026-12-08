@@ -917,6 +917,17 @@ public sealed class SubscriptionManager
     }
 
     /// <summary>
+    /// The Authorization header used for <paramref name="serverUrl"/>/<paramref name="topic"/>:
+    /// the topic's own sign-in if subscribed, else a saved account for the server, else null.
+    /// </summary>
+    public string? AuthorizationFor(string serverUrl, string? topic)
+    {
+        var sub = Subscriptions.FirstOrDefault(s =>
+            s.Topic == topic && ServerCredential.SameServer(s.ServerUrl, serverUrl));
+        return sub?.BuildAuthorizationHeader() ?? ResolveCredentialHeader(serverUrl);
+    }
+
+    /// <summary>
     /// Looks up a saved Settings credential matching the server and returns its
     /// Authorization header, or null if none applies. Used as a fallback when a
     /// subscription/publish has no auth of its own.
