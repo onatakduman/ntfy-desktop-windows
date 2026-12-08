@@ -72,7 +72,7 @@
                             Width="30"
                             Height="30"
                             VerticalAlignment="Center"
-                            Background="{x:Bind AvatarBrush}"
+                            Background="{x:Bind AvatarBrush, Mode=OneWay}"
                             CornerRadius="15"
                             Visibility="{x:Bind helpers:XamlHelpers.InvertBoolToVisibility(IsHeader)}">
                             <TextBlock
@@ -80,13 +80,13 @@
                                 VerticalAlignment="Center"
                                 Foreground="White"
                                 Style="{StaticResource CaptionTextBlockStyle}"
-                                Text="{x:Bind AvatarLetter}"
-                                Visibility="{x:Bind helpers:XamlHelpers.InvertBoolToVisibility(IsAll)}" />
+                                Text="{x:Bind AvatarLetter, Mode=OneWay}"
+                                Visibility="{x:Bind helpers:XamlHelpers.InvertBoolToVisibility(ShowAvatarGlyph), Mode=OneWay}" />
                             <FontIcon
                                 FontSize="14"
                                 Foreground="White"
-                                Glyph="&#xE8BD;"
-                                Visibility="{x:Bind helpers:XamlHelpers.BoolToVisibility(IsAll)}" />
+                                Glyph="{x:Bind AvatarGlyph, Mode=OneWay}"
+                                Visibility="{x:Bind helpers:XamlHelpers.BoolToVisibility(ShowAvatarGlyph), Mode=OneWay}" />
                         </Grid>
 
                         <TextBlock
@@ -125,7 +125,10 @@
                                 <FontIcon FontSize="14" Glyph="&#xE712;" />
                                 <Button.Flyout>
                                     <MenuFlyout>
-                                        <MenuFlyoutItem Click="Rename_Click" Text="Change display name">
+                                        <MenuFlyoutItem
+                                            x:Uid="TopicMenuEdit"
+                                            Click="EditTopic_Click"
+                                            Text="Edit topic…">
                                             <MenuFlyoutItem.Icon>
                                                 <FontIcon Glyph="&#xE70F;" />
                                             </MenuFlyoutItem.Icon>

@@ -216,41 +216,12 @@ public sealed partial class MainWindow : Window
         return dc as Subscription ?? (dc as NavEntry)?.Subscription;
     }
 
-    private async void Rename_Click(object sender, RoutedEventArgs e)
+    private async void EditTopic_Click(object sender, RoutedEventArgs e)
     {
-        if (SubFrom(sender) is not { } sub)
+        if (SubFrom(sender) is { } sub)
         {
-            return;
-        }
-
-        var input = new TextBox
-        {
-            Text = sub.Label ?? sub.Topic,
-            PlaceholderText = sub.Topic,
-            SelectionStart = 0,
-        };
-        var dialog = new ContentDialog
-        {
-            Title = "Change display name",
-            Content = input,
-            PrimaryButtonText = "Save",
-            SecondaryButtonText = "Reset",
-            CloseButtonText = "Cancel",
-            DefaultButton = ContentDialogButton.Primary,
-            XamlRoot = Content.XamlRoot,
-        };
-
-        var result = await dialog.ShowAsync();
-        if (result == ContentDialogResult.Primary)
-        {
-            var name = input.Text.Trim();
-            sub.Label = string.IsNullOrWhiteSpace(name) || name == sub.Topic ? null : name;
-            await App.Subscriptions.SaveSubscriptionsAsync();
-        }
-        else if (result == ContentDialogResult.Secondary)
-        {
-            sub.Label = null;
-            await App.Subscriptions.SaveSubscriptionsAsync();
+            var dialog = new SubscribeDialog(sub) { XamlRoot = Content.XamlRoot };
+            await dialog.ShowAsync();
         }
     }
 

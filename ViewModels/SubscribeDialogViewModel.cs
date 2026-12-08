@@ -38,11 +38,27 @@ public partial class SubscribeDialogViewModel : ObservableObject
         {
             AccountOptions.Add(c.DisplayName);
         }
-        AccountOptions.Add("Use another server…");
+        AccountOptions.Add(Loc.S("Subscribe_OtherServer"));
+
+        IconChoices = new List<IconChoice> { new(null, null) };
+        foreach (var (key, glyph) in TopicLook.Symbols)
+        {
+            IconChoices.Add(new IconChoice(key, glyph));
+        }
+        ColorChoices = new List<ColorChoice> { new(null) };
+        foreach (var hex in TopicLook.Palette)
+        {
+            ColorChoices.Add(new ColorChoice(hex));
+        }
 
         if (editing is not null)
         {
             Topic = editing.Topic;
+            DisplayName = editing.Label ?? string.Empty;
+            IsMuted = editing.IsMuted;
+            SelectedIconIndex = Math.Max(0, IconChoices.FindIndex(c => c.Key == editing.Symbol));
+            SelectedColorIndex = Math.Max(0, ColorChoices.FindIndex(c =>
+                c.Hex is not null && string.Equals(c.Hex, editing.ColorHex, StringComparison.OrdinalIgnoreCase)));
             // Resolve which picker entry the existing subscription corresponds to.
             if (ServerCredential.SameServer(editing.ServerUrl, PublicServer) &&
                 editing.AuthMode == AuthMode.None)
@@ -73,13 +89,79 @@ public partial class SubscribeDialogViewModel : ObservableObject
             // Default to the first saved account if there is one, else ntfy.sh.
             SelectedAccountIndex = _creds.Count > 0 ? 1 : 0;
         }
+        UpdatePreview();
     }
 
     public bool IsEdit => _editing is not null;
 
-    public string DialogTitle => IsEdit ? "Edit subscription" : "Subscribe to topic";
+    public string DialogTitle => Loc.S(IsEdit ? "Subscribe_EditTitle" : "Subscribe_Title");
 
-    public string PrimaryButtonText => IsEdit ? "Save" : "Subscribe";
+    public string PrimaryButtonText => Loc.S(IsEdit ? "Common_Save" : "Subscribe_Button");
+
+    // --- Name, mute and appearance ---
+
+    /// <summary>Optional display name shown instead of the topic.</summary>
+    [ObservableProperty]
+    public partial string DisplayName { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial bool IsMuted { get; set; }
+
+    /// <summary>The first letter, then each icon (<see cref="TopicLook.Symbols"/>).</summary>
+    public List<IconChoice> IconChoices { get; }
+
+    /// <summary>Automatic, then each palette colour.</summary>
+    public List<ColorChoice> ColorChoices { get; }
+
+    [ObservableProperty]
+    public partial int SelectedIconIndex { get; set; }
+
+    [ObservableProperty]
+    public partial int SelectedColorIndex { get; set; }
+
+    [ObservableProperty]
+    public partial Microsoft.UI.Xaml.Media.Brush? PreviewBrush { get; set; }
+
+    [ObservableProperty]
+    public partial string PreviewLetter { get; set; } = "#";
+
+    [ObservableProperty]
+    public partial string PreviewGlyph { get; set; } = string.Empty;
+
+    public bool ShowPreviewGlyph => PreviewGlyph.Length > 0;
+
+    private string? SelectedSymbol =>
+        SelectedIconIndex > 0 && SelectedIconIndex < IconChoices.Count ? IconChoices[SelectedIconIndex].Key : null;
+
+    private string? SelectedColorHex =>
+        SelectedColorIndex > 0 && SelectedColorIndex < ColorChoices.Count ? ColorChoices[SelectedColorIndex].Hex : null;
+
+    partial void OnTopicChanged(string value) => UpdatePreview();
+
+    partial void OnDisplayNameChanged(string value) => UpdatePreview();
+
+    partial void OnSelectedIconIndexChanged(int value) => UpdatePreview();
+
+    partial void OnSelectedColorIndexChanged(int value) => UpdatePreview();
+
+    partial void OnPreviewGlyphChanged(string value) => OnPropertyChanged(nameof(ShowPreviewGlyph));
+
+    /// <summary>Refreshes the avatar preview and the letter/automatic-colour choices.</summary>
+    private void UpdatePreview()
+    {
+        if (IconChoices is null || ColorChoices is null)
+        {
+            return; // still constructing
+        }
+        var topic = (Topic ?? string.Empty).Trim();
+        var name = string.IsNullOrWhiteSpace(DisplayName) ? topic : DisplayName.Trim();
+        PreviewLetter = TopicLook.Letter(name);
+        IconChoices[0].Letter = PreviewLetter;
+        var autoHex = TopicLook.AutoHex(topic);
+        ColorChoices[0].SetAuto(autoHex);
+        PreviewGlyph = TopicLook.GlyphFor(SelectedSymbol) ?? string.Empty;
+        PreviewBrush = new Microsoft.UI.Xaml.Media.SolidColorBrush(TopicLook.ParseHex(SelectedColorHex ?? autoHex));
+    }
 
     /// <summary>Picker entries: "ntfy.sh", each saved account, "Use another server…".</summary>
     public List<string> AccountOptions { get; }
@@ -200,7 +282,7 @@ public partial class SubscribeDialogViewModel : ObservableObject
             if (string.IsNullOrWhiteSpace(server) ||
                 (!server.StartsWith("http://") && !server.StartsWith("https://")))
             {
-                ValidationError = "Server URL must start with http:// or https://.";
+                ValidationError = Loc.S("Subscribe_ErrorServerUrl");
                 return false;
             }
             authMode = (AuthMode)AuthIndex;
@@ -211,7 +293,7 @@ public partial class SubscribeDialogViewModel : ObservableObject
 
         if (string.IsNullOrWhiteSpace(topic))
         {
-            ValidationError = "Topic is required.";
+            ValidationError = Loc.S("Subscribe_ErrorTopicRequired");
             return false;
         }
 
@@ -219,7 +301,7 @@ public partial class SubscribeDialogViewModel : ObservableObject
         // subscription stuck in an error/reconnect loop.
         if (!ValidTopic.IsMatch(topic))
         {
-            ValidationError = "Topic names can only contain letters, numbers, - and _ (max. 64 characters).";
+            ValidationError = Loc.S("Subscribe_ErrorTopicChars");
             return false;
         }
 
@@ -228,7 +310,7 @@ public partial class SubscribeDialogViewModel : ObservableObject
                 s.Topic == topic &&
                 ServerCredential.SameServer(s.ServerUrl, server)))
         {
-            ValidationError = "You are already subscribed to this topic.";
+            ValidationError = Loc.S("Subscribe_ErrorDuplicate");
             return false;
         }
 
@@ -249,8 +331,22 @@ public partial class SubscribeDialogViewModel : ObservableObject
     /// </summary>
     public async Task CommitAsync()
     {
+        var label = (DisplayName ?? string.Empty).Trim();
+        if (label.Length == 0 || label == _pendingTopic)
+        {
+            label = string.Empty;
+        }
+
         if (_editing is { } existing)
         {
+            var connectionChanged =
+                existing.Topic != _pendingTopic ||
+                !ServerCredential.SameServer(existing.ServerUrl, _pendingServer) ||
+                existing.AuthMode != _pendingAuthMode ||
+                existing.Token != _pendingToken ||
+                existing.Username != _pendingUser ||
+                existing.Password != _pendingPass;
+
             if (existing.Topic != _pendingTopic ||
                 !ServerCredential.SameServer(existing.ServerUrl, _pendingServer))
             {
@@ -264,7 +360,23 @@ public partial class SubscribeDialogViewModel : ObservableObject
             existing.Token = _pendingToken;
             existing.Username = _pendingUser;
             existing.Password = _pendingPass;
-            await _manager.ApplyEditAsync(existing);
+            existing.Label = label.Length == 0 ? null : label;
+            existing.IsMuted = IsMuted;
+            existing.Symbol = SelectedSymbol;
+            existing.ColorHex = SelectedColorHex;
+
+            // The feed's topic names and colours come from the subscription.
+            App.Main.RefreshFeed();
+
+            if (connectionChanged)
+            {
+                await _manager.ApplyEditAsync(existing);
+            }
+            else
+            {
+                // Name, mute and look don't affect the connection: keep streaming.
+                await _manager.SaveSubscriptionsAsync();
+            }
         }
         else
         {
@@ -276,7 +388,59 @@ public partial class SubscribeDialogViewModel : ObservableObject
                 Token = _pendingToken,
                 Username = _pendingUser,
                 Password = _pendingPass,
+                Label = label.Length == 0 ? null : label,
+                IsMuted = IsMuted,
+                Symbol = SelectedSymbol,
+                ColorHex = SelectedColorHex,
             });
+        }
+    }
+}
+
+/// <summary>An avatar icon choice: <see cref="Key"/> null is the first letter.</summary>
+public partial class IconChoice : ObservableObject
+{
+    public IconChoice(string? key, string? glyph)
+    {
+        Key = key;
+        Glyph = glyph ?? string.Empty;
+    }
+
+    public string? Key { get; }
+
+    public string Glyph { get; }
+
+    public bool IsLetter => Key is null;
+
+    [ObservableProperty]
+    public partial string Letter { get; set; } = "#";
+
+    public string Name => Key is null ? Loc.S("Appearance_FirstLetter") : Key;
+}
+
+/// <summary>An avatar colour choice: <see cref="Hex"/> null is automatic.</summary>
+public partial class ColorChoice : ObservableObject
+{
+    public ColorChoice(string? hex)
+    {
+        Hex = hex;
+        Brush = new Microsoft.UI.Xaml.Media.SolidColorBrush(TopicLook.ParseHex(hex ?? TopicLook.AllColor));
+    }
+
+    public string? Hex { get; }
+
+    public bool IsAuto => Hex is null;
+
+    [ObservableProperty]
+    public partial Microsoft.UI.Xaml.Media.Brush Brush { get; set; }
+
+    public string Name => Hex is null ? Loc.S("Appearance_AutomaticColor") : Hex;
+
+    public void SetAuto(string hex)
+    {
+        if (IsAuto)
+        {
+            Brush = new Microsoft.UI.Xaml.Media.SolidColorBrush(TopicLook.ParseHex(hex));
         }
     }
 }

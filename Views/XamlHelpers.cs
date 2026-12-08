@@ -4,6 +4,7 @@ using System.Runtime.InteropServices.WindowsRuntime;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using NtfyDesktop.Services;
 using Windows.Storage.Streams;
@@ -48,6 +49,31 @@ public static class XamlHelpers
 
     public static InfoBarSeverity ErrorToSeverity(bool isError) =>
         isError ? InfoBarSeverity.Error : InfoBarSeverity.Success;
+
+    // --- Topic avatar + name on message cards (only in the "All notifications" view) ---
+
+    public static Visibility TopicChipVisibility(string serverUrl, string topic) =>
+        App.Main?.IsAllSelected ?? true ? Visibility.Visible : Visibility.Collapsed;
+
+    public static Brush TopicBrush(string serverUrl, string topic) =>
+        TopicLook.Find(serverUrl, topic) is { } sub
+            ? TopicLook.BrushFor(sub)
+            : new SolidColorBrush(TopicLook.ParseHex(TopicLook.AutoHex(topic)));
+
+    public static string TopicName(string serverUrl, string topic) =>
+        TopicLook.Find(serverUrl, topic)?.DisplayLabel ?? topic;
+
+    public static string TopicGlyph(string serverUrl, string topic) =>
+        TopicLook.GlyphFor(TopicLook.Find(serverUrl, topic)?.Symbol) ?? string.Empty;
+
+    public static string TopicLetter(string serverUrl, string topic) =>
+        TopicLook.Letter(TopicName(serverUrl, topic));
+
+    public static Visibility TopicGlyphVisibility(string serverUrl, string topic) =>
+        StringToVisibility(TopicGlyph(serverUrl, topic));
+
+    public static Visibility TopicLetterVisibility(string serverUrl, string topic) =>
+        TopicGlyph(serverUrl, topic).Length > 0 ? Visibility.Collapsed : Visibility.Visible;
 
     /// <summary>
     /// Image source for a message's attachment or icon (null-safe). Images on the

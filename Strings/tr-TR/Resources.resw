@@ -32,6 +32,21 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="Appearance_AutomaticColor" xml:space="preserve">
+    <value>Otomatik renk</value>
+  </data>
+  <data name="Appearance_FirstLetter" xml:space="preserve">
+    <value>İlk harf</value>
+  </data>
+  <data name="AppearanceChooseIcon.Content" xml:space="preserve">
+    <value>Simge seç…</value>
+  </data>
+  <data name="AppearanceHeader.Text" xml:space="preserve">
+    <value>Görünüm</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
   <data name="NoResultsTitle.Text" xml:space="preserve">
     <value>Sonuç yok</value>
   </data>
@@ -43,5 +58,41 @@
   </data>
   <data name="SearchBox.PlaceholderText" xml:space="preserve">
     <value>Mesajlarda ara</value>
+  </data>
+  <data name="Subscribe_Button" xml:space="preserve">
+    <value>Abone ol</value>
+  </data>
+  <data name="Subscribe_EditTitle" xml:space="preserve">
+    <value>Konuyu düzenle</value>
+  </data>
+  <data name="Subscribe_ErrorDuplicate" xml:space="preserve">
+    <value>Bu konuya zaten abonesiniz.</value>
+  </data>
+  <data name="Subscribe_ErrorServerUrl" xml:space="preserve">
+    <value>Sunucu URL'si http:// veya https:// ile başlamalı.</value>
+  </data>
+  <data name="Subscribe_ErrorTopicChars" xml:space="preserve">
+    <value>Konu adlarında harf, rakam, - ve _ kullanılabilir (en fazla 64 karakter).</value>
+  </data>
+  <data name="Subscribe_ErrorTopicRequired" xml:space="preserve">
+    <value>Konu adı gerekli.</value>
+  </data>
+  <data name="Subscribe_OtherServer" xml:space="preserve">
+    <value>Başka bir sunucu kullan…</value>
+  </data>
+  <data name="Subscribe_Title" xml:space="preserve">
+    <value>Konuya abone ol</value>
+  </data>
+  <data name="SubscribeDialog.SecondaryButtonText" xml:space="preserve">
+    <value>Vazgeç</value>
+  </data>
+  <data name="SubscribeDisplayName.Header" xml:space="preserve">
+    <value>Görünen ad (isteğe bağlı)</value>
+  </data>
+  <data name="SubscribeMute.Content" xml:space="preserve">
+    <value>Bildirimleri sessize al</value>
+  </data>
+  <data name="TopicMenuEdit.Text" xml:space="preserve">
+    <value>Konuyu düzenle…</value>
   </data>
 </root>

@@ -59,6 +59,17 @@ public partial class Subscription : ObservableObject
     public partial string? Label { get; set; }
 
     /// <summary>
+    /// Avatar icon key (see <c>Services.TopicLook.Symbols</c>), or null to show the
+    /// first letter of the name.
+    /// </summary>
+    [ObservableProperty]
+    public partial string? Symbol { get; set; }
+
+    /// <summary>Avatar colour as "#RRGGBB", or null for one derived from the topic name.</summary>
+    [ObservableProperty]
+    public partial string? ColorHex { get; set; }
+
+    /// <summary>
     /// ID of the newest message received on this subscription. Used as ntfy's
     /// <c>since=</c> marker so messages published while the app was closed, asleep or
     /// offline are fetched on (re)connect. Reset when the server or topic changes.
