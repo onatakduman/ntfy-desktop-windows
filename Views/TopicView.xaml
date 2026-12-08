@@ -186,7 +186,7 @@
                                     Width="36"
                                     Height="36"
                                     VerticalAlignment="Top"
-                                    Source="{x:Bind helpers:XamlHelpers.ImageFromUri(IconUri)}"
+                                    Source="{x:Bind helpers:XamlHelpers.MessageImage(ServerUrl, Topic, IconUri)}"
                                     Stretch="UniformToFill"
                                     Visibility="{x:Bind helpers:XamlHelpers.BoolToVisibility(HasIcon)}" />
 
@@ -237,7 +237,7 @@
                                     <Image
                                         MaxHeight="240"
                                         HorizontalAlignment="Left"
-                                        Source="{x:Bind helpers:XamlHelpers.ImageFromUri(AttachmentUri)}"
+                                        Source="{x:Bind helpers:XamlHelpers.MessageImage(ServerUrl, Topic, AttachmentUri)}"
                                         Stretch="Uniform"
                                         Visibility="{x:Bind helpers:XamlHelpers.BoolToVisibility(HasImageAttachment)}" />
                                     <!--  Non-image attachment  -->

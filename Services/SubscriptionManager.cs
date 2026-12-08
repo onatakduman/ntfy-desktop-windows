@@ -884,6 +884,39 @@ public sealed class SubscriptionManager
     }
 
     /// <summary>
+    /// Authorization header for loading an image (attachment or icon) of
+    /// <paramref name="serverUrl"/>/<paramref name="topic"/>, or null. Credentials are only
+    /// sent to the server the message came from: anyone who can publish to a topic
+    /// chooses these URLs, and an image hosted elsewhere must never receive them. UI thread.
+    /// </summary>
+    public string? GetImageAuthorization(string serverUrl, string topic, Uri url)
+    {
+        if (!IsOnServer(url, serverUrl))
+        {
+            return null;
+        }
+        var sub = Subscriptions.FirstOrDefault(s =>
+            s.Topic == topic && ServerCredential.SameServer(s.ServerUrl, serverUrl));
+        return sub?.BuildAuthorizationHeader() ?? ResolveCredentialHeader(serverUrl);
+    }
+
+    /// <summary>True when <paramref name="url"/> has the server's scheme, host, port and base path.</summary>
+    internal static bool IsOnServer(Uri url, string serverUrl)
+    {
+        if (!url.IsAbsoluteUri ||
+            !Uri.TryCreate(serverUrl?.Trim(), UriKind.Absolute, out var server) ||
+            !string.Equals(url.Scheme, server.Scheme, StringComparison.OrdinalIgnoreCase) ||
+            !string.Equals(url.Host, server.Host, StringComparison.OrdinalIgnoreCase) ||
+            url.Port != server.Port)
+        {
+            return false;
+        }
+        // A server hosted under a path (https://example.com/ntfy) owns only that path.
+        var basePath = server.AbsolutePath.TrimEnd('/') + "/";
+        return url.AbsolutePath.StartsWith(basePath, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
     /// Looks up a saved Settings credential matching the server and returns its
     /// Authorization header, or null if none applies. Used as a fallback when a
     /// subscription/publish has no auth of its own.
