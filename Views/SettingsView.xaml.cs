@@ -16,6 +16,32 @@ public sealed partial class SettingsView : UserControl
     public SettingsView()
     {
         InitializeComponent();
+        Loaded += (_, _) =>
+        {
+            ViewModel.RefreshNotificationPermission();
+            App.Window.Activated += Window_Activated;
+        };
+        Unloaded += (_, _) => App.Window.Activated -= Window_Activated;
+    }
+
+    private void Window_Activated(object sender, WindowActivatedEventArgs args)
+    {
+        if (args.WindowActivationState != WindowActivationState.Deactivated)
+        {
+            ViewModel.RefreshNotificationPermission();
+        }
+    }
+
+    private async void OpenNotificationSettings_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            await Windows.System.Launcher.LaunchUriAsync(new System.Uri("ms-settings:notifications"));
+        }
+        catch (System.Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Opening notification settings failed: {ex.Message}");
+        }
     }
 
     private void Unsubscribe_Click(object sender, RoutedEventArgs e)

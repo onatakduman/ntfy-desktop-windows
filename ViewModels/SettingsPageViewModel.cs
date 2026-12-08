@@ -42,9 +42,26 @@ public partial class SettingsPageViewModel : ObservableObject
         MinPriorityIndex = System.Math.Clamp(s.MinNotificationPriority - 1, 0, 4);
         _loading = false;
 
+        RefreshNotificationPermission();
         _ = LoadStartupStateAsync();
         _ = LoadSupporterAsync();
     }
+
+    // --- Windows notification permission ---
+
+    /// <summary>Why Windows won't show our toasts, or null when it will.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsNotificationsBlocked))]
+    public partial string? NotificationsBlockedMessage { get; set; }
+
+    public bool IsNotificationsBlocked => NotificationsBlockedMessage is not null;
+
+    /// <summary>
+    /// Re-reads the Windows setting. Called when the page loads and whenever the window
+    /// is activated, so the warning clears after the user returns from Windows Settings.
+    /// </summary>
+    public void RefreshNotificationPermission() =>
+        NotificationsBlockedMessage = NotificationService.GetBlockedReason();
 
     // --- Support Notidesk (optional one-time Store add-on; nothing is locked) ---
 
