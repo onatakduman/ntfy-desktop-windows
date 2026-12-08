@@ -180,6 +180,12 @@ public sealed partial class MainWindow : Window
         await dialog.ShowAsync();
     }
 
+    private async void ConnectAgent_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new AgentDialog { XamlRoot = Content.XamlRoot };
+        await dialog.ShowAsync();
+    }
+
     private void Settings_Click(object sender, RoutedEventArgs e)
     {
         ViewModel.ShowSettings = true;
@@ -221,6 +227,15 @@ public sealed partial class MainWindow : Window
         if (SubFrom(sender) is { } sub)
         {
             var dialog = new SubscribeDialog(sub) { XamlRoot = Content.XamlRoot };
+            await dialog.ShowAsync();
+        }
+    }
+
+    private async void ConnectAgentToTopic_Click(object sender, RoutedEventArgs e)
+    {
+        if (SubFrom(sender) is { } sub)
+        {
+            var dialog = new AgentDialog(sub) { XamlRoot = Content.XamlRoot };
             await dialog.ShowAsync();
         }
     }

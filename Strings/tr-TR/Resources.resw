@@ -32,6 +32,78 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="Agent_Copied" xml:space="preserve">
+    <value>Panoya kopyalandı.</value>
+  </data>
+  <data name="Agent_InstructionsClaude" xml:space="preserve">
+    <value>Bunu %USERPROFILE%\.claude\settings.json dosyasına ekleyin. Dosyada zaten bir "hooks" bölümü varsa Stop ve Notification girdilerini ona ekleyin. Claude işi bitirdiğinde veya sizden yanıt beklediğinde bildirim alırsınız.</value>
+  </data>
+  <data name="Agent_InstructionsCodex" xml:space="preserve">
+    <value>Bu satırları %USERPROFILE%\.codex\config.toml dosyasına, tüm [bölüm] başlıklarının üstüne ekleyin. Codex her turu bitirdiğinde bildirim alırsınız.</value>
+  </data>
+  <data name="Agent_InstructionsOther" xml:space="preserve">
+    <value>Bunu bir betiğin veya uzun bir komutun sonunda PowerShell, Komut İstemi veya Git Bash'te çalıştırın.</value>
+  </data>
+  <data name="Agent_Other" xml:space="preserve">
+    <value>Diğer</value>
+  </data>
+  <data name="Agent_TestFailed" xml:space="preserve">
+    <value>Test gönderilemedi: {0}</value>
+  </data>
+  <data name="Agent_TestMessage" xml:space="preserve">
+    <value>Ajanınızın bildirimleri böyle görünecek.</value>
+  </data>
+  <data name="Agent_TestSending" xml:space="preserve">
+    <value>Test gönderiliyor…</value>
+  </data>
+  <data name="Agent_TestSent" xml:space="preserve">
+    <value>Test gönderildi. Konuya abone olup burada görmek için Bitti'ye tıklayın.</value>
+  </data>
+  <data name="Agent_TestSentSubscribed" xml:space="preserve">
+    <value>Test gönderildi. Birazdan gelmesi gerekir.</value>
+  </data>
+  <data name="Agent_TestTitle" xml:space="preserve">
+    <value>Ajan testi</value>
+  </data>
+  <data name="Agent_TopicLabel" xml:space="preserve">
+    <value>Ajanlar</value>
+  </data>
+  <data name="AgentAuthNote.Text" xml:space="preserve">
+    <value>Kurulum bu sunucudaki oturum bilgilerinizi içerir. Gizli tutun.</value>
+  </data>
+  <data name="AgentCopyText.Text" xml:space="preserve">
+    <value>Kopyala</value>
+  </data>
+  <data name="AgentDescription.Text" xml:space="preserve">
+    <value>Kodlama ajanları ve betikler işleri bittiğinde veya size ihtiyaç duyduklarında sizi buradan bilgilendirebilir.</value>
+  </data>
+  <data name="AgentDialog.CloseButtonText" xml:space="preserve">
+    <value>Vazgeç</value>
+  </data>
+  <data name="AgentDialog.PrimaryButtonText" xml:space="preserve">
+    <value>Bitti</value>
+  </data>
+  <data name="AgentDialog.SecondaryButtonText" xml:space="preserve">
+    <value>Test gönder</value>
+  </data>
+  <data name="AgentDialog.Title" xml:space="preserve">
+    <value>Bir ajan bağla</value>
+  </data>
+  <data name="AgentGenerate.Content" xml:space="preserve">
+    <value>Oluştur</value>
+  </data>
+  <data name="AgentKind.Header" xml:space="preserve">
+    <value>Ajan</value>
+  </data>
+  <data name="AgentServer.Header" xml:space="preserve">
+    <value>Sunucu</value>
+  </data>
+  <data name="AgentTopic.Header" xml:space="preserve">
+    <value>Konu</value>
+  </data>
+  <data name="AgentTopicLabel.Text" xml:space="preserve">
+    <value>Konu</value>
+  </data>
   <data name="Appearance_AutomaticColor" xml:space="preserve">
     <value>Otomatik renk</value>
   </data>
@@ -79,6 +151,9 @@
   </data>
   <data name="SettingsHighSoundTitle.Text" xml:space="preserve">
     <value>Yüksek öncelik sesi</value>
+  </data>
+  <data name="SidebarConnectAgent.Text" xml:space="preserve">
+    <value>Bir ajan bağla…</value>
   </data>
   <data name="Sound_Alarm" xml:space="preserve">
     <value>Alarm (tekrarlanan)</value>
@@ -148,6 +223,9 @@
   </data>
   <data name="SubscribeMute.Content" xml:space="preserve">
     <value>Bildirimleri sessize al</value>
+  </data>
+  <data name="TopicMenuConnectAgent.Text" xml:space="preserve">
+    <value>Bir ajan bağla…</value>
   </data>
   <data name="TopicMenuEdit.Text" xml:space="preserve">
     <value>Konuyu düzenle…</value>
