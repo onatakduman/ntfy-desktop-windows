@@ -113,7 +113,7 @@ public partial class MainViewModel : ObservableObject
             value.UnreadCount = 0;
             ShowSettings = false; // selecting a topic leaves the Settings pane
         }
-        RebuildCurrentMessages();
+        RebuildCurrentMessages(scrollToNewest: true);
         OnPropertyChanged(nameof(IsAllSelected));
         OnPropertyChanged(nameof(SelectedSubscription));
         OnPropertyChanged(nameof(SelectedTitle));
@@ -222,8 +222,18 @@ public partial class MainViewModel : ObservableObject
 
     private void OnMessagesChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
-        RebuildCurrentMessages();
+        // In chat order the newest message is at the bottom: follow new arrivals there.
+        RebuildCurrentMessages(scrollToNewest: e.Action == NotifyCollectionChangedAction.Add && !App.Settings.NewestFirst);
     }
+
+    /// <summary>
+    /// Asks the feed to bring this message (the newest one shown) into view: the top
+    /// item when newest-first, the bottom one when oldest-first.
+    /// </summary>
+    public event System.Action<NtfyMessage>? ScrollToNewestRequested;
+
+    /// <summary>Re-orders the feed after the "Message order" setting changed.</summary>
+    public void ApplyMessageOrder() => RebuildCurrentMessages(scrollToNewest: true);
 
     private void OnMessageReceived(NtfyMessage message)
     {
@@ -269,21 +279,28 @@ public partial class MainViewModel : ObservableObject
         }
     }
 
-    private void RebuildCurrentMessages()
+    private void RebuildCurrentMessages(bool scrollToNewest = false)
     {
         CurrentMessages.Clear();
-        // manager.Messages is newest-first; show chronologically (oldest at top,
-        // newest at the bottom) like a chat, matching the official app.
+        // manager.Messages is newest-first. Show it that way by default, like ntfy's
+        // web and Android apps, or oldest on top (chat style) if the user chose that
+        // in Settings › Message order.
         var query = _manager.Messages.AsEnumerable();
         if (SelectedSubscription is { } sub)
         {
             query = query.Where(m => m.Topic == sub.Topic && ServerCredential.SameServer(m.ServerUrl, sub.ServerUrl));
         }
-        foreach (var m in query.Reverse())
+        var newestFirst = App.Settings.NewestFirst;
+        foreach (var m in newestFirst ? query : query.Reverse())
         {
             CurrentMessages.Add(m);
         }
         HasMessages = CurrentMessages.Count > 0;
+
+        if (scrollToNewest && CurrentMessages.Count > 0)
+        {
+            ScrollToNewestRequested?.Invoke(newestFirst ? CurrentMessages[0] : CurrentMessages[^1]);
+        }
     }
 
     // --- Quick compose bar (bottom of the topic feed) ---

@@ -256,6 +256,35 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" Spacing="2">
+                            <TextBlock Text="Message order" />
+                            <TextBlock
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Text="Where the newest message appears in the feed." />
+                        </StackPanel>
+                        <ComboBox
+                            Grid.Column="1"
+                            MinWidth="160"
+                            AutomationProperties.AutomationId="MessageOrderSelector"
+                            SelectedIndex="{x:Bind ViewModel.MessageOrderIndex, Mode=TwoWay}">
+                            <ComboBoxItem Content="Newest on top" />
+                            <ComboBoxItem Content="Oldest on top" />
+                        </ComboBox>
+                    </Grid>
+                </Border>
+
+                <Border
+                    Padding="16"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{StaticResource ControlCornerRadius}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Spacing="2">
                             <TextBlock Text="Maximum stored messages" />
                             <TextBlock
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
