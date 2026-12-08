@@ -39,10 +39,6 @@ public static class XamlHelpers
     public static Visibility NoSubsVisibility(bool hasSubscriptions) =>
         hasSubscriptions ? Visibility.Collapsed : Visibility.Visible;
 
-    /// <summary>Visible when subscriptions exist but the selected topic has no messages.</summary>
-    public static Visibility EmptyTopicVisibility(bool hasSubscriptions, bool hasMessages) =>
-        hasSubscriptions && !hasMessages ? Visibility.Visible : Visibility.Collapsed;
-
     //  = Mute glyph,  = Volume glyph (Segoe Fluent Icons).
     public static string MuteGlyph(bool isMuted) => isMuted ? "" : "";
 

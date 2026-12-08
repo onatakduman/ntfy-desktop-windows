@@ -47,6 +47,17 @@
                     VerticalAlignment="Center"
                     Orientation="Horizontal"
                     Spacing="4">
+                    <AutoSuggestBox
+                        x:Uid="SearchBox"
+                        Width="240"
+                        Margin="0,0,8,0"
+                        VerticalAlignment="Center"
+                        AutomationProperties.AutomationId="SearchBox"
+                        AutomationProperties.Name="Search messages"
+                        PlaceholderText="Search messages"
+                        QueryIcon="Find"
+                        Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                        Visibility="{x:Bind helpers:XamlHelpers.BoolToVisibility(ViewModel.HasSubscriptions), Mode=OneWay}" />
                     <Button
                         AutomationProperties.AutomationId="MuteButton"
                         Click="Mute_Click"
@@ -100,13 +111,38 @@
                 </Button>
             </StackPanel>
 
+            <!--  A search that matched nothing  -->
+            <StackPanel
+                MaxWidth="420"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Spacing="8"
+                Visibility="{x:Bind helpers:XamlHelpers.BoolToVisibility(ViewModel.ShowNoResults), Mode=OneWay}">
+                <FontIcon
+                    HorizontalAlignment="Center"
+                    FontSize="48"
+                    Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                    Glyph="&#xE721;" />
+                <TextBlock
+                    x:Uid="NoResultsTitle"
+                    HorizontalAlignment="Center"
+                    Style="{StaticResource SubtitleTextBlockStyle}"
+                    Text="No results" />
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Text="{x:Bind ViewModel.NoResultsText, Mode=OneWay}"
+                    TextAlignment="Center"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+
             <!--  Subscribed but no messages for this topic  -->
             <StackPanel
                 MaxWidth="540"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
                 Spacing="12"
-                Visibility="{x:Bind helpers:XamlHelpers.EmptyTopicVisibility(ViewModel.HasSubscriptions, ViewModel.HasMessages), Mode=OneWay}">
+                Visibility="{x:Bind helpers:XamlHelpers.BoolToVisibility(ViewModel.ShowEmptyTopic), Mode=OneWay}">
                 <FontIcon
                     HorizontalAlignment="Center"
                     FontSize="48"

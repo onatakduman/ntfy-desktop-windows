@@ -42,7 +42,29 @@ public partial class MainViewModel : ObservableObject
     public partial NavEntry? SelectedEntry { get; set; }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowEmptyTopic))]
+    [NotifyPropertyChangedFor(nameof(ShowNoResults))]
     public partial bool HasMessages { get; set; }
+
+    /// <summary>Filters the feed: every word must appear in the title, body, tags or topic name.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsSearching))]
+    [NotifyPropertyChangedFor(nameof(ShowEmptyTopic))]
+    [NotifyPropertyChangedFor(nameof(ShowNoResults))]
+    [NotifyPropertyChangedFor(nameof(NoResultsText))]
+    public partial string SearchText { get; set; } = string.Empty;
+
+    public bool IsSearching => !string.IsNullOrWhiteSpace(SearchText);
+
+    /// <summary>The "no notifications yet" state: subscribed, nothing to show, not searching.</summary>
+    public bool ShowEmptyTopic => HasSubscriptions && !HasMessages && !IsSearching;
+
+    /// <summary>A search that matched nothing.</summary>
+    public bool ShowNoResults => HasSubscriptions && !HasMessages && IsSearching;
+
+    public string NoResultsText => Loc.F("Search_NoMatch", SearchText.Trim());
+
+    partial void OnSearchTextChanged(string value) => RebuildCurrentMessages(scrollToNewest: true);
 
     /// <summary>When true, the content area shows Settings instead of the topic feed.</summary>
     [ObservableProperty]
@@ -195,6 +217,8 @@ public partial class MainViewModel : ObservableObject
         }
 
         OnPropertyChanged(nameof(HasSubscriptions));
+        OnPropertyChanged(nameof(ShowEmptyTopic));
+        OnPropertyChanged(nameof(ShowNoResults));
         OnPropertyChanged(nameof(SelectedSubtitle));
     }
 
@@ -290,18 +314,33 @@ public partial class MainViewModel : ObservableObject
         {
             query = query.Where(m => m.Topic == sub.Topic && ServerCredential.SameServer(m.ServerUrl, sub.ServerUrl));
         }
+        var terms = MessageSearch.Terms(SearchText);
+        if (terms.Length > 0)
+        {
+            query = query.Where(m => MessageSearch.Matches(m, terms, LabelFor(m)));
+        }
         var newestFirst = App.Settings.NewestFirst;
         foreach (var m in newestFirst ? query : query.Reverse())
         {
             CurrentMessages.Add(m);
         }
         HasMessages = CurrentMessages.Count > 0;
+        OnPropertyChanged(nameof(ShowEmptyTopic));
+        OnPropertyChanged(nameof(ShowNoResults));
 
         if (scrollToNewest && CurrentMessages.Count > 0)
         {
             ScrollToNewestRequested?.Invoke(newestFirst ? CurrentMessages[0] : CurrentMessages[^1]);
         }
     }
+
+    /// <summary>The display name the user gave the message's topic, if any.</summary>
+    private string? LabelFor(NtfyMessage m) =>
+        _manager.Subscriptions.FirstOrDefault(s =>
+            s.Topic == m.Topic && ServerCredential.SameServer(s.ServerUrl, m.ServerUrl))?.Label;
+
+    /// <summary>Rebuilds the feed in place (e.g. after a topic's name or look changed).</summary>
+    public void RefreshFeed() => RebuildCurrentMessages();
 
     // --- Quick compose bar (bottom of the topic feed) ---
 
