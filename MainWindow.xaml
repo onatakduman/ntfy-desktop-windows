@@ -116,6 +116,7 @@
                                 Fill="{x:Bind StatusBrush, Mode=OneWay}"
                                 Visibility="{x:Bind helpers:XamlHelpers.BoolToVisibility(ShowStatusDot)}" />
                             <Button
+                                x:Uid="MainWindow_More"
                                 Width="30"
                                 Height="30"
                                 Padding="0"
@@ -141,12 +142,12 @@
                                                 <FontIcon Glyph="&#xE756;" />
                                             </MenuFlyoutItem.Icon>
                                         </MenuFlyoutItem>
-                                        <MenuFlyoutItem Click="SendTest_Click" Text="Send test notification">
+                                        <MenuFlyoutItem x:Uid="MainWindow_SendTestNotification" Click="SendTest_Click" Text="Send test notification">
                                             <MenuFlyoutItem.Icon>
                                                 <FontIcon Glyph="&#xE724;" />
                                             </MenuFlyoutItem.Icon>
                                         </MenuFlyoutItem>
-                                        <MenuFlyoutItem Click="ClearTopic_Click" Text="Clear all notifications">
+                                        <MenuFlyoutItem x:Uid="MainWindow_ClearAllNotifications" Click="ClearTopic_Click" Text="Clear all notifications">
                                             <MenuFlyoutItem.Icon>
                                                 <FontIcon Glyph="&#xE74D;" />
                                             </MenuFlyoutItem.Icon>
@@ -157,7 +158,7 @@
                                             </MenuFlyoutItem.Icon>
                                         </MenuFlyoutItem>
                                         <MenuFlyoutSeparator />
-                                        <MenuFlyoutItem Click="Unsubscribe_Click" Text="Unsubscribe">
+                                        <MenuFlyoutItem x:Uid="MainWindow_Unsubscribe" Click="Unsubscribe_Click" Text="Unsubscribe">
                                             <MenuFlyoutItem.Icon>
                                                 <FontIcon Glyph="&#xE711;" />
                                             </MenuFlyoutItem.Icon>
@@ -193,7 +194,7 @@
                     Style="{StaticResource AccentButtonStyle}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <FontIcon FontSize="14" Glyph="&#xE710;" />
-                        <TextBlock Text="Subscribe to topic" />
+                        <TextBlock x:Uid="MainWindow_SubscribeToTopic" Text="Subscribe to topic" />
                     </StackPanel>
                 </Button>
 
@@ -235,8 +236,9 @@
                                 Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                                 Glyph="&#xE724;" />
                             <StackPanel Grid.Column="1" Spacing="1">
-                                <TextBlock Text="Publish notification" />
+                                <TextBlock x:Uid="MainWindow_PublishNotification" Text="Publish notification" />
                                 <TextBlock
+                                    x:Uid="MainWindow_SendAMessageTo"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                     Style="{StaticResource CaptionTextBlockStyle}"
                                     Text="Send a message to a topic" />
@@ -262,7 +264,7 @@
                         Style="{StaticResource SubtleButtonStyle}">
                         <StackPanel Orientation="Horizontal" Spacing="12">
                             <FontIcon FontSize="16" Glyph="&#xE713;" />
-                            <TextBlock Text="Settings" />
+                            <TextBlock x:Uid="MainWindow_Settings" Text="Settings" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
@@ -288,13 +290,13 @@
             ToolTipText="Notidesk">
             <tb:TaskbarIcon.ContextFlyout>
                 <MenuFlyout>
-                    <MenuFlyoutItem Click="TrayOpen_Click" Text="Open">
+                    <MenuFlyoutItem x:Uid="MainWindow_Open" Click="TrayOpen_Click" Text="Open">
                         <MenuFlyoutItem.Icon>
                             <FontIcon Glyph="&#xE8A7;" />
                         </MenuFlyoutItem.Icon>
                     </MenuFlyoutItem>
                     <MenuFlyoutSeparator />
-                    <MenuFlyoutItem Click="TrayExit_Click" Text="Exit">
+                    <MenuFlyoutItem x:Uid="MainWindow_Exit" Click="TrayExit_Click" Text="Exit">
                         <MenuFlyoutItem.Icon>
                             <FontIcon Glyph="&#xE7E8;" />
                         </MenuFlyoutItem.Icon>

@@ -32,6 +32,21 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="Action_DefaultLabel" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Action_Failed" xml:space="preserve">
+    <value>{0} failed</value>
+  </data>
+  <data name="Action_HttpStatus" xml:space="preserve">
+    <value>{0} answered HTTP {1} {2}.</value>
+  </data>
+  <data name="Action_NoUrl" xml:space="preserve">
+    <value>The action has no valid http(s) URL.</value>
+  </data>
+  <data name="Action_Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
   <data name="Agent_Copied" xml:space="preserve">
     <value>Copied to the clipboard.</value>
   </data>
@@ -104,6 +119,12 @@
   <data name="AgentTopicLabel.Text" xml:space="preserve">
     <value>Topic</value>
   </data>
+  <data name="All_Subtitle" xml:space="preserve">
+    <value>Every subscribed topic</value>
+  </data>
+  <data name="All_Title" xml:space="preserve">
+    <value>All notifications</value>
+  </data>
   <data name="Appearance_AutomaticColor" xml:space="preserve">
     <value>Automatic color</value>
   </data>
@@ -116,8 +137,107 @@
   <data name="AppearanceHeader.Text" xml:space="preserve">
     <value>Appearance</value>
   </data>
+  <data name="Blocked_App" xml:space="preserve">
+    <value>Notifications for Notidesk are turned off in Windows Settings. Messages still arrive here, but no toasts appear.</value>
+  </data>
+  <data name="Blocked_Other" xml:space="preserve">
+    <value>Windows can't show notifications for Notidesk right now. Messages still arrive here.</value>
+  </data>
+  <data name="Blocked_Policy" xml:space="preserve">
+    <value>Notifications are turned off by your organization's policy. Messages still arrive here, but no toasts appear.</value>
+  </data>
+  <data name="Blocked_User" xml:space="preserve">
+    <value>All notifications are turned off in Windows Settings. Messages still arrive here, but no toasts appear.</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
   <data name="Common_Save" xml:space="preserve">
     <value>Save</value>
+  </data>
+  <data name="Credential_AddTitle" xml:space="preserve">
+    <value>Add user</value>
+  </data>
+  <data name="Credential_EditTitle" xml:space="preserve">
+    <value>Edit user</value>
+  </data>
+  <data name="Credential_ErrorToken" xml:space="preserve">
+    <value>Access token is required.</value>
+  </data>
+  <data name="Credential_ErrorUsername" xml:space="preserve">
+    <value>Username is required.</value>
+  </data>
+  <data name="CredentialDlg_AccessToken.Content" xml:space="preserve">
+    <value>Access token</value>
+  </data>
+  <data name="CredentialDlg_AccessToken2.Header" xml:space="preserve">
+    <value>Access token</value>
+  </data>
+  <data name="CredentialDlg_AccessToken2.PlaceholderText" xml:space="preserve">
+    <value>tk_...</value>
+  </data>
+  <data name="CredentialDlg_Method.Header" xml:space="preserve">
+    <value>Method</value>
+  </data>
+  <data name="CredentialDlg_Password.Header" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="CredentialDlg_Save.PrimaryButtonText" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="CredentialDlg_Save.SecondaryButtonText" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="CredentialDlg_ServiceURL.Header" xml:space="preserve">
+    <value>Service URL</value>
+  </data>
+  <data name="CredentialDlg_ServiceURL.PlaceholderText" xml:space="preserve">
+    <value>https://ntfy.example.com</value>
+  </data>
+  <data name="CredentialDlg_TheseCredentialsAreUsed.Text" xml:space="preserve">
+    <value>These credentials are used automatically when subscribing or publishing to this server.</value>
+  </data>
+  <data name="CredentialDlg_Username.Header" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="CredentialDlg_UsernameAmpPassword.Content" xml:space="preserve">
+    <value>Username &amp; password</value>
+  </data>
+  <data name="MainWindow_ClearAllNotifications.Text" xml:space="preserve">
+    <value>Clear all notifications</value>
+  </data>
+  <data name="MainWindow_Exit.Text" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="MainWindow_More.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="MainWindow_Open.Text" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="MainWindow_PublishNotification.Text" xml:space="preserve">
+    <value>Publish notification</value>
+  </data>
+  <data name="MainWindow_SendAMessageTo.Text" xml:space="preserve">
+    <value>Send a message to a topic</value>
+  </data>
+  <data name="MainWindow_SendTestNotification.Text" xml:space="preserve">
+    <value>Send test notification</value>
+  </data>
+  <data name="MainWindow_Settings.Text" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="MainWindow_SubscribeToTopic.Text" xml:space="preserve">
+    <value>Subscribe to topic</value>
+  </data>
+  <data name="MainWindow_Unsubscribe.Text" xml:space="preserve">
+    <value>Unsubscribe</value>
+  </data>
+  <data name="Mute_Mute" xml:space="preserve">
+    <value>Mute notifications</value>
+  </data>
+  <data name="Mute_Unmute" xml:space="preserve">
+    <value>Unmute notifications</value>
   </data>
   <data name="NoResultsTitle.Text" xml:space="preserve">
     <value>No results</value>
@@ -137,6 +257,264 @@
   <data name="SearchBox.PlaceholderText" xml:space="preserve">
     <value>Search messages</value>
   </data>
+  <data name="Send_ErrorRequired" xml:space="preserve">
+    <value>Server and topic are required.</value>
+  </data>
+  <data name="Send_Failed" xml:space="preserve">
+    <value>Publish failed: {0}</value>
+  </data>
+  <data name="Send_Published" xml:space="preserve">
+    <value>Published to {0}.</value>
+  </data>
+  <data name="SendDlg_AttachFileByURL.Header" xml:space="preserve">
+    <value>Attach file by URL</value>
+  </data>
+  <data name="SendDlg_AttachFileByURL.PlaceholderText" xml:space="preserve">
+    <value>https://example.com/file.zip</value>
+  </data>
+  <data name="SendDlg_AttachLocalFile.Text" xml:space="preserve">
+    <value>Attach local file</value>
+  </data>
+  <data name="SendDlg_Browse.Content" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
+  <data name="SendDlg_Clear.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="SendDlg_ClickURL.Header" xml:space="preserve">
+    <value>Click URL</value>
+  </data>
+  <data name="SendDlg_ClickURL.PlaceholderText" xml:space="preserve">
+    <value>https://example.com</value>
+  </data>
+  <data name="SendDlg_DefaultPriority.Content" xml:space="preserve">
+    <value>Default priority</value>
+  </data>
+  <data name="SendDlg_DelayDelivery.Header" xml:space="preserve">
+    <value>Delay delivery</value>
+  </data>
+  <data name="SendDlg_DelayDelivery.PlaceholderText" xml:space="preserve">
+    <value>30min, or "tomorrow, 10am"</value>
+  </data>
+  <data name="SendDlg_FilenameOptional.Header" xml:space="preserve">
+    <value>Filename (optional)</value>
+  </data>
+  <data name="SendDlg_ForAllSendFeatures.Text" xml:space="preserve">
+    <value>For all send features and examples, see the</value>
+  </data>
+  <data name="SendDlg_FormatAsMarkdown.Content" xml:space="preserve">
+    <value>Format as Markdown</value>
+  </data>
+  <data name="SendDlg_ForwardToEmail.Header" xml:space="preserve">
+    <value>Forward to email</value>
+  </data>
+  <data name="SendDlg_ForwardToEmail.PlaceholderText" xml:space="preserve">
+    <value>you@example.com</value>
+  </data>
+  <data name="SendDlg_HighPriority.Content" xml:space="preserve">
+    <value>High priority</value>
+  </data>
+  <data name="SendDlg_LowPriority.Content" xml:space="preserve">
+    <value>Low priority</value>
+  </data>
+  <data name="SendDlg_MaxPriority.Content" xml:space="preserve">
+    <value>Max priority</value>
+  </data>
+  <data name="SendDlg_Message.Header" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="SendDlg_Message.PlaceholderText" xml:space="preserve">
+    <value>What do you want to send?</value>
+  </data>
+  <data name="SendDlg_MinPriority.Content" xml:space="preserve">
+    <value>Min priority</value>
+  </data>
+  <data name="SendDlg_NoFileChosen.PlaceholderText" xml:space="preserve">
+    <value>No file chosen</value>
+  </data>
+  <data name="SendDlg_OtherFeatures.Header" xml:space="preserve">
+    <value>Other features</value>
+  </data>
+  <data name="SendDlg_Priority.Header" xml:space="preserve">
+    <value>Priority</value>
+  </data>
+  <data name="SendDlg_PublishAnotherKeepDialog.Content" xml:space="preserve">
+    <value>Publish another (keep dialog open)</value>
+  </data>
+  <data name="SendDlg_PublishDocsEnd.Text" xml:space="preserve">
+    <value>.</value>
+  </data>
+  <data name="SendDlg_PublishDocsLink.Text" xml:space="preserve">
+    <value>ntfy publish documentation</value>
+  </data>
+  <data name="SendDlg_PublishNotification.PrimaryButtonText" xml:space="preserve">
+    <value>Publish</value>
+  </data>
+  <data name="SendDlg_PublishNotification.SecondaryButtonText" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="SendDlg_PublishNotification.Title" xml:space="preserve">
+    <value>Publish notification</value>
+  </data>
+  <data name="SendDlg_ServiceURL.Header" xml:space="preserve">
+    <value>Service URL</value>
+  </data>
+  <data name="SendDlg_SubscribedTopic.Header" xml:space="preserve">
+    <value>Subscribed topic</value>
+  </data>
+  <data name="SendDlg_SubscribedTopic.PlaceholderText" xml:space="preserve">
+    <value>Choose a subscribed topic, or type a server + topic below</value>
+  </data>
+  <data name="SendDlg_TagsAmpEmojisComma.Header" xml:space="preserve">
+    <value>Tags &amp; emojis (comma-separated)</value>
+  </data>
+  <data name="SendDlg_TagsAmpEmojisComma.PlaceholderText" xml:space="preserve">
+    <value>warning, skull, backup</value>
+  </data>
+  <data name="SendDlg_TitleOptional.Header" xml:space="preserve">
+    <value>Title (optional)</value>
+  </data>
+  <data name="SendDlg_TopicName.Header" xml:space="preserve">
+    <value>Topic name</value>
+  </data>
+  <data name="SendDlg_TopicName.PlaceholderText" xml:space="preserve">
+    <value>e.g. phil_alerts</value>
+  </data>
+  <data name="Settings_Add.Content" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Settings_ADesktopClientFor.Text" xml:space="preserve">
+    <value>A desktop client for</value>
+  </data>
+  <data name="Settings_Appearance.Text" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Settings_Authentication.Text" xml:space="preserve">
+    <value>Authentication</value>
+  </data>
+  <data name="Settings_BackgroundNotifications.Text" xml:space="preserve">
+    <value>Background notifications</value>
+  </data>
+  <data name="Settings_ClosingTheWindowHides.Text" xml:space="preserve">
+    <value>Closing the window hides it and keeps streaming.</value>
+  </data>
+  <data name="Settings_Dark.Content" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Settings_DefaultAndAbove.Content" xml:space="preserve">
+    <value>Default and above</value>
+  </data>
+  <data name="Settings_DefaultServerURL.Text" xml:space="preserve">
+    <value>Default server URL</value>
+  </data>
+  <data name="Settings_Edit.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Settings_EveryFeatureInNotidesk.Text" xml:space="preserve">
+    <value>Every feature in Notidesk is free. If it's useful to you, a one-time purchase supports its development.</value>
+  </data>
+  <data name="Settings_HighAndAbove.Content" xml:space="preserve">
+    <value>High and above</value>
+  </data>
+  <data name="Settings_KeepRunningInThe.Text" xml:space="preserve">
+    <value>Keep running in the tray</value>
+  </data>
+  <data name="Settings_LaunchWhenYouSign.Text" xml:space="preserve">
+    <value>Launch when you sign in, minimized to the tray.</value>
+  </data>
+  <data name="Settings_Light.Content" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Settings_LightDarkOrFollow.Text" xml:space="preserve">
+    <value>Light, dark, or follow the system.</value>
+  </data>
+  <data name="Settings_LowAndAbove.Content" xml:space="preserve">
+    <value>Low and above</value>
+  </data>
+  <data name="Settings_MaximumStoredMessages.Text" xml:space="preserve">
+    <value>Maximum stored messages</value>
+  </data>
+  <data name="Settings_MaxOnly.Content" xml:space="preserve">
+    <value>Max only</value>
+  </data>
+  <data name="Settings_MessageOrder.Text" xml:space="preserve">
+    <value>Message order</value>
+  </data>
+  <data name="Settings_MinAndAbove.Content" xml:space="preserve">
+    <value>Min and above</value>
+  </data>
+  <data name="Settings_MinimumPriority.Text" xml:space="preserve">
+    <value>Minimum priority</value>
+  </data>
+  <data name="Settings_NewestOnTop.Content" xml:space="preserve">
+    <value>Newest on top</value>
+  </data>
+  <data name="Settings_NotideskSupporter.Text" xml:space="preserve">
+    <value>Notidesk Supporter</value>
+  </data>
+  <data name="Settings_NotificationSound.Text" xml:space="preserve">
+    <value>Notification sound</value>
+  </data>
+  <data name="Settings_OldestMessagesAreDropped.Text" xml:space="preserve">
+    <value>Oldest messages are dropped beyond this limit.</value>
+  </data>
+  <data name="Settings_OldestOnTop.Content" xml:space="preserve">
+    <value>Oldest on top</value>
+  </data>
+  <data name="Settings_OnlyShowNotificationsAt.Text" xml:space="preserve">
+    <value>Only show notifications at or above this priority.</value>
+  </data>
+  <data name="Settings_OpenNotificationSettings.Content" xml:space="preserve">
+    <value>Open notification settings</value>
+  </data>
+  <data name="Settings_PreFilledWhenSubscribing.Text" xml:space="preserve">
+    <value>Pre-filled when subscribing or sending.</value>
+  </data>
+  <data name="Settings_RaiseAWindowsToast.Text" xml:space="preserve">
+    <value>Raise a Windows toast for each incoming message.</value>
+  </data>
+  <data name="Settings_Remove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Settings_SavedCredentialsAreUsed.Text" xml:space="preserve">
+    <value>Saved credentials are used automatically for matching servers.</value>
+  </data>
+  <data name="Settings_Settings.Text" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Settings_SoundPlayedWhenA.Text" xml:space="preserve">
+    <value>Sound played when a new notification arrives.</value>
+  </data>
+  <data name="Settings_StartWithWindows.Text" xml:space="preserve">
+    <value>Start with Windows</value>
+  </data>
+  <data name="Settings_SubscribedTopics.Text" xml:space="preserve">
+    <value>Subscribed topics</value>
+  </data>
+  <data name="Settings_SupportersGetAThank.Text" xml:space="preserve">
+    <value>Supporters get a thank-you badge here. Nothing else changes.</value>
+  </data>
+  <data name="Settings_SupportNotidesk.Text" xml:space="preserve">
+    <value>Support Notidesk</value>
+  </data>
+  <data name="Settings_System.Content" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Settings_ThankYouForSupporting.Text" xml:space="preserve">
+    <value>Thank you for supporting Notidesk!</value>
+  </data>
+  <data name="Settings_Unsubscribe.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Unsubscribe</value>
+  </data>
+  <data name="Settings_WhereTheNewestMessage.Text" xml:space="preserve">
+    <value>Where the newest message appears in the feed.</value>
+  </data>
+  <data name="Settings_WindowsNotificationsAreOff.Title" xml:space="preserve">
+    <value>Windows notifications are off</value>
+  </data>
+  <data name="Settings_YouAreNotSubscribed.Text" xml:space="preserve">
+    <value>You are not subscribed to any topics yet.</value>
+  </data>
   <data name="SettingsAddSound.Content" xml:space="preserve">
     <value>Add sound…</value>
   </data>
@@ -151,6 +529,24 @@
   </data>
   <data name="SettingsHighSoundTitle.Text" xml:space="preserve">
     <value>High priority sound</value>
+  </data>
+  <data name="SettingsLanguageDescription.Text" xml:space="preserve">
+    <value>Takes effect after Notidesk restarts.</value>
+  </data>
+  <data name="SettingsLanguageRestart.Message" xml:space="preserve">
+    <value>Restart Notidesk to use the new language.</value>
+  </data>
+  <data name="SettingsLanguageRestartButton.Content" xml:space="preserve">
+    <value>Restart now</value>
+  </data>
+  <data name="SettingsLanguageSystem.Content" xml:space="preserve">
+    <value>System default</value>
+  </data>
+  <data name="SettingsLanguageTitle.Text" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Sidebar_SubscribedTopics" xml:space="preserve">
+    <value>Subscribed topics</value>
   </data>
   <data name="SidebarConnectAgent.Text" xml:space="preserve">
     <value>Connect an agent…</value>
@@ -191,6 +587,18 @@
   <data name="Sound_SMS" xml:space="preserve">
     <value>SMS</value>
   </data>
+  <data name="Startup_DisabledByPolicy" xml:space="preserve">
+    <value>Turned off by your organization's policy.</value>
+  </data>
+  <data name="Startup_DisabledByUser" xml:space="preserve">
+    <value>Turned off in Windows. Re-enable Notidesk under Settings &gt; Apps &gt; Startup (or Task Manager &gt; Startup apps).</value>
+  </data>
+  <data name="Startup_EnabledByPolicy" xml:space="preserve">
+    <value>Turned on by your organization's policy.</value>
+  </data>
+  <data name="Startup_NotAvailable" xml:space="preserve">
+    <value>Not available in this build of the app.</value>
+  </data>
   <data name="Subscribe_Button" xml:space="preserve">
     <value>Subscribe</value>
   </data>
@@ -221,13 +629,139 @@
   <data name="SubscribeDisplayName.Header" xml:space="preserve">
     <value>Display name (optional)</value>
   </data>
+  <data name="SubscribeDlg_AccessToken.Content" xml:space="preserve">
+    <value>Access token</value>
+  </data>
+  <data name="SubscribeDlg_AccessToken2.Header" xml:space="preserve">
+    <value>Access token</value>
+  </data>
+  <data name="SubscribeDlg_AccessToken2.PlaceholderText" xml:space="preserve">
+    <value>tk_...</value>
+  </data>
+  <data name="SubscribeDlg_Authentication.Header" xml:space="preserve">
+    <value>Authentication</value>
+  </data>
+  <data name="SubscribeDlg_GenerateName.Content" xml:space="preserve">
+    <value>Generate name</value>
+  </data>
+  <data name="SubscribeDlg_NoAuthentication.Content" xml:space="preserve">
+    <value>No authentication</value>
+  </data>
+  <data name="SubscribeDlg_Password.Header" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="SubscribeDlg_ServerAccount.Header" xml:space="preserve">
+    <value>Server / account</value>
+  </data>
+  <data name="SubscribeDlg_ServiceURL.Header" xml:space="preserve">
+    <value>Service URL</value>
+  </data>
+  <data name="SubscribeDlg_ServiceURL.PlaceholderText" xml:space="preserve">
+    <value>https://ntfy.example.com</value>
+  </data>
+  <data name="SubscribeDlg_Topic.Header" xml:space="preserve">
+    <value>Topic</value>
+  </data>
+  <data name="SubscribeDlg_Topic.PlaceholderText" xml:space="preserve">
+    <value>my-topic</value>
+  </data>
+  <data name="SubscribeDlg_TopicsMayNotBe.Text" xml:space="preserve">
+    <value>Topics may not be password-protected, so choose a name that's not easy to guess.</value>
+  </data>
+  <data name="SubscribeDlg_Username.Header" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="SubscribeDlg_UsernameAmpPassword.Content" xml:space="preserve">
+    <value>Username &amp; password</value>
+  </data>
   <data name="SubscribeMute.Content" xml:space="preserve">
     <value>Mute notifications</value>
+  </data>
+  <data name="Supporter_Button" xml:space="preserve">
+    <value>Become a Supporter</value>
+  </data>
+  <data name="Supporter_ButtonWithPrice" xml:space="preserve">
+    <value>Become a Supporter – {0}</value>
+  </data>
+  <data name="Supporter_NetworkError" xml:space="preserve">
+    <value>Couldn't reach the Microsoft Store. Check your connection and try again.</value>
+  </data>
+  <data name="Supporter_PurchaseFailed" xml:space="preserve">
+    <value>The Microsoft Store couldn't complete the purchase. Please try again later.</value>
+  </data>
+  <data name="Supporter_StoreUnavailable" xml:space="preserve">
+    <value>The Microsoft Store isn't available right now.</value>
+  </data>
+  <data name="TestNotification_Message" xml:space="preserve">
+    <value>This is a test notification sent from Notidesk.</value>
+  </data>
+  <data name="TestNotification_Title" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="Topic_ClearAllNotificationsShown.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Clear all notifications shown here</value>
+  </data>
+  <data name="Topic_ClickSubscribeToTopic.Text" xml:space="preserve">
+    <value>Click 'Subscribe to topic' to create one. After that, you can send messages and they'll appear here.</value>
+  </data>
+  <data name="Topic_CopyCommand.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Copy command</value>
+  </data>
+  <data name="Topic_Default.Content" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="Topic_Delete.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Topic_High.Content" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="Topic_ItLooksLikeYou.Text" xml:space="preserve">
+    <value>It looks like you don't have any subscriptions yet.</value>
+  </data>
+  <data name="Topic_Low.Content" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="Topic_Max.Content" xml:space="preserve">
+    <value>Max</value>
+  </data>
+  <data name="Topic_Min.Content" xml:space="preserve">
+    <value>Min</value>
+  </data>
+  <data name="Topic_MoreOptions.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>More options</value>
+  </data>
+  <data name="Topic_Send.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="Topic_SubscribeToTopic.Text" xml:space="preserve">
+    <value>Subscribe to topic</value>
+  </data>
+  <data name="Topic_TagsCommaSeparated.PlaceholderText" xml:space="preserve">
+    <value>Tags (comma-separated)</value>
+  </data>
+  <data name="Topic_Title.PlaceholderText" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Topic_ToSendANotification.Text" xml:space="preserve">
+    <value>To send a notification, type in the box below, or run this command:</value>
+  </data>
+  <data name="Topic_TypeAMessageHere.PlaceholderText" xml:space="preserve">
+    <value>Type a message here</value>
+  </data>
+  <data name="Topic_YouHavenTReceived.Text" xml:space="preserve">
+    <value>You haven't received any notifications for this topic yet.</value>
   </data>
   <data name="TopicMenuConnectAgent.Text" xml:space="preserve">
     <value>Connect an agent…</value>
   </data>
   <data name="TopicMenuEdit.Text" xml:space="preserve">
     <value>Edit topic…</value>
+  </data>
+  <data name="Unsubscribe_Confirm" xml:space="preserve">
+    <value>Stop streaming and remove '{0}'? Its message history will also be removed.</value>
+  </data>
+  <data name="Unsubscribe_Title" xml:space="preserve">
+    <value>Unsubscribe</value>
   </data>
 </root>

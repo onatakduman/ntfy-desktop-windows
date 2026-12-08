@@ -21,20 +21,21 @@
             Padding="24,14"
             BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
             BorderThickness="0,0,0,1">
-            <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Settings" />
+            <TextBlock x:Uid="Settings_Settings" Style="{StaticResource SubtitleTextBlockStyle}" Text="Settings" />
         </Border>
 
         <ScrollViewer Grid.Row="1" Padding="24,16,24,24">
             <StackPanel HorizontalAlignment="Stretch" Spacing="8">
                 <!--  Shown when Windows blocks our toasts (per app, globally or by policy).  -->
                 <InfoBar
+                    x:Uid="Settings_WindowsNotificationsAreOff"
                     Title="Windows notifications are off"
                     IsClosable="False"
                     IsOpen="{x:Bind ViewModel.IsNotificationsBlocked, Mode=OneWay}"
                     Message="{x:Bind ViewModel.NotificationsBlockedMessage, Mode=OneWay}"
                     Severity="Warning">
                     <InfoBar.ActionButton>
-                        <HyperlinkButton Click="OpenNotificationSettings_Click" Content="Open notification settings" />
+                        <HyperlinkButton x:Uid="Settings_OpenNotificationSettings" Click="OpenNotificationSettings_Click" Content="Open notification settings" />
                     </InfoBar.ActionButton>
                 </InfoBar>
 
@@ -50,8 +51,9 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" Spacing="2">
-                            <TextBlock Text="Default server URL" />
+                            <TextBlock x:Uid="Settings_DefaultServerURL" Text="Default server URL" />
                             <TextBlock
+                                x:Uid="Settings_PreFilledWhenSubscribing"
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 Text="Pre-filled when subscribing or sending." />
@@ -76,8 +78,9 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" Spacing="2">
-                            <TextBlock Text="Background notifications" />
+                            <TextBlock x:Uid="Settings_BackgroundNotifications" Text="Background notifications" />
                             <TextBlock
+                                x:Uid="Settings_RaiseAWindowsToast"
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 Text="Raise a Windows toast for each incoming message." />
@@ -102,8 +105,9 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" Spacing="2">
-                            <TextBlock Text="Notification sound" />
+                            <TextBlock x:Uid="Settings_NotificationSound" Text="Notification sound" />
                             <TextBlock
+                                x:Uid="Settings_SoundPlayedWhenA"
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 Text="Sound played when a new notification arrives." />
@@ -255,8 +259,9 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" Spacing="2">
-                            <TextBlock Text="Minimum priority" />
+                            <TextBlock x:Uid="Settings_MinimumPriority" Text="Minimum priority" />
                             <TextBlock
+                                x:Uid="Settings_OnlyShowNotificationsAt"
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 Text="Only show notifications at or above this priority." />
@@ -266,11 +271,11 @@
                             MinWidth="160"
                             AutomationProperties.AutomationId="MinPrioritySelector"
                             SelectedIndex="{x:Bind ViewModel.MinPriorityIndex, Mode=TwoWay}">
-                            <ComboBoxItem Content="Min and above" />
-                            <ComboBoxItem Content="Low and above" />
-                            <ComboBoxItem Content="Default and above" />
-                            <ComboBoxItem Content="High and above" />
-                            <ComboBoxItem Content="Max only" />
+                            <ComboBoxItem x:Uid="Settings_MinAndAbove" Content="Min and above" />
+                            <ComboBoxItem x:Uid="Settings_LowAndAbove" Content="Low and above" />
+                            <ComboBoxItem x:Uid="Settings_DefaultAndAbove" Content="Default and above" />
+                            <ComboBoxItem x:Uid="Settings_HighAndAbove" Content="High and above" />
+                            <ComboBoxItem x:Uid="Settings_MaxOnly" Content="Max only" />
                         </ComboBox>
                     </Grid>
                 </Border>
@@ -287,8 +292,9 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" Spacing="2">
-                            <TextBlock Text="Keep running in the tray" />
+                            <TextBlock x:Uid="Settings_KeepRunningInThe" Text="Keep running in the tray" />
                             <TextBlock
+                                x:Uid="Settings_ClosingTheWindowHides"
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 Text="Closing the window hides it and keeps streaming." />
@@ -312,8 +318,9 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" Spacing="2">
-                            <TextBlock Text="Start with Windows" />
+                            <TextBlock x:Uid="Settings_StartWithWindows" Text="Start with Windows" />
                             <TextBlock
+                                x:Uid="Settings_LaunchWhenYouSign"
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 Text="Launch when you sign in, minimized to the tray." />
@@ -344,8 +351,9 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" Spacing="2">
-                            <TextBlock Text="Appearance" />
+                            <TextBlock x:Uid="Settings_Appearance" Text="Appearance" />
                             <TextBlock
+                                x:Uid="Settings_LightDarkOrFollow"
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 Text="Light, dark, or follow the system." />
@@ -355,11 +363,58 @@
                             MinWidth="160"
                             AutomationProperties.AutomationId="ThemeSelector"
                             SelectedIndex="{x:Bind ViewModel.ThemeIndex, Mode=TwoWay}">
-                            <ComboBoxItem Content="System" />
-                            <ComboBoxItem Content="Light" />
-                            <ComboBoxItem Content="Dark" />
+                            <ComboBoxItem x:Uid="Settings_System" Content="System" />
+                            <ComboBoxItem x:Uid="Settings_Light" Content="Light" />
+                            <ComboBoxItem x:Uid="Settings_Dark" Content="Dark" />
                         </ComboBox>
                     </Grid>
+                </Border>
+
+                <Border
+                    Padding="16"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{StaticResource ControlCornerRadius}">
+                    <StackPanel Spacing="10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Spacing="2">
+                                <TextBlock x:Uid="SettingsLanguageTitle" Text="Language" />
+                                <TextBlock
+                                    x:Uid="SettingsLanguageDescription"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Text="Takes effect after Notidesk restarts." />
+                            </StackPanel>
+                            <ComboBox
+                                Grid.Column="1"
+                                MinWidth="160"
+                                AutomationProperties.AutomationId="LanguageSelector"
+                                SelectedIndex="{x:Bind ViewModel.LanguageIndex, Mode=TwoWay}">
+                                <ComboBoxItem x:Uid="SettingsLanguageSystem" Content="System default" />
+                                <ComboBoxItem Content="English" />
+                                <ComboBoxItem Content="Türkçe" />
+                            </ComboBox>
+                        </Grid>
+                        <InfoBar
+                            x:Uid="SettingsLanguageRestart"
+                            IsClosable="False"
+                            IsOpen="{x:Bind ViewModel.LanguageRestartNeeded, Mode=OneWay}"
+                            Message="Restart Notidesk to use the new language."
+                            Severity="Informational">
+                            <InfoBar.ActionButton>
+                                <Button
+                                    x:Uid="SettingsLanguageRestartButton"
+                                    AutomationProperties.AutomationId="RestartNowButton"
+                                    Command="{x:Bind ViewModel.RestartNowCommand}"
+                                    Content="Restart now" />
+                            </InfoBar.ActionButton>
+                        </InfoBar>
+                    </StackPanel>
                 </Border>
 
                 <Border
@@ -374,8 +429,9 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" Spacing="2">
-                            <TextBlock Text="Message order" />
+                            <TextBlock x:Uid="Settings_MessageOrder" Text="Message order" />
                             <TextBlock
+                                x:Uid="Settings_WhereTheNewestMessage"
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 Text="Where the newest message appears in the feed." />
@@ -385,8 +441,8 @@
                             MinWidth="160"
                             AutomationProperties.AutomationId="MessageOrderSelector"
                             SelectedIndex="{x:Bind ViewModel.MessageOrderIndex, Mode=TwoWay}">
-                            <ComboBoxItem Content="Newest on top" />
-                            <ComboBoxItem Content="Oldest on top" />
+                            <ComboBoxItem x:Uid="Settings_NewestOnTop" Content="Newest on top" />
+                            <ComboBoxItem x:Uid="Settings_OldestOnTop" Content="Oldest on top" />
                         </ComboBox>
                     </Grid>
                 </Border>
@@ -403,8 +459,9 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" Spacing="2">
-                            <TextBlock Text="Maximum stored messages" />
+                            <TextBlock x:Uid="Settings_MaximumStoredMessages" Text="Maximum stored messages" />
                             <TextBlock
+                                x:Uid="Settings_OldestMessagesAreDropped"
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                 Style="{StaticResource CaptionTextBlockStyle}"
                                 Text="Oldest messages are dropped beyond this limit." />
@@ -422,10 +479,12 @@
 
                 <!--  Subscribed topics  -->
                 <TextBlock
+                    x:Uid="Settings_SubscribedTopics"
                     Margin="0,12,0,0"
                     Style="{StaticResource BodyStrongTextBlockStyle}"
                     Text="Subscribed topics" />
                 <TextBlock
+                    x:Uid="Settings_YouAreNotSubscribed"
                     Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                     Style="{StaticResource CaptionTextBlockStyle}"
                     Text="You are not subscribed to any topics yet."
@@ -453,6 +512,7 @@
                                             Text="{x:Bind Status, Mode=OneWay}" />
                                     </StackPanel>
                                     <Button
+                                        x:Uid="Settings_Unsubscribe"
                                         Grid.Column="1"
                                         Click="Unsubscribe_Click"
                                         Style="{StaticResource SubtleButtonStyle}"
@@ -472,16 +532,19 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <TextBlock
+                        x:Uid="Settings_Authentication"
                         VerticalAlignment="Center"
                         Style="{StaticResource BodyStrongTextBlockStyle}"
                         Text="Authentication" />
                     <Button
+                        x:Uid="Settings_Add"
                         Grid.Column="1"
                         AutomationProperties.AutomationId="AddCredentialButton"
                         Click="AddCredential_Click"
                         Content="Add" />
                 </Grid>
                 <TextBlock
+                    x:Uid="Settings_SavedCredentialsAreUsed"
                     Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                     Style="{StaticResource CaptionTextBlockStyle}"
                     Text="Saved credentials are used automatically for matching servers."
@@ -517,12 +580,14 @@
                                         Orientation="Horizontal"
                                         Spacing="2">
                                         <Button
+                                            x:Uid="Settings_Edit"
                                             Click="EditCredential_Click"
                                             Style="{StaticResource SubtleButtonStyle}"
                                             ToolTipService.ToolTip="Edit">
                                             <FontIcon FontSize="15" Glyph="&#xE70F;" />
                                         </Button>
                                         <Button
+                                            x:Uid="Settings_Remove"
                                             Click="RemoveCredential_Click"
                                             Style="{StaticResource SubtleButtonStyle}"
                                             ToolTipService.ToolTip="Remove">
@@ -537,6 +602,7 @@
 
                 <!--  Support Notidesk  -->
                 <TextBlock
+                    x:Uid="Settings_SupportNotidesk"
                     Margin="0,12,0,0"
                     Style="{StaticResource BodyStrongTextBlockStyle}"
                     Text="Support Notidesk"
@@ -559,8 +625,9 @@
                                 Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                                 Glyph="&#xEB52;" />
                             <StackPanel Spacing="2">
-                                <TextBlock Text="Notidesk Supporter" />
+                                <TextBlock x:Uid="Settings_NotideskSupporter" Text="Notidesk Supporter" />
                                 <TextBlock
+                                    x:Uid="Settings_ThankYouForSupporting"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                     Style="{StaticResource CaptionTextBlockStyle}"
                                     Text="Thank you for supporting Notidesk!" />
@@ -569,8 +636,9 @@
                         <!--  Not owned: the offer  -->
                         <StackPanel Spacing="10" Visibility="{x:Bind helpers:XamlHelpers.InvertBoolToVisibility(ViewModel.IsSupporter), Mode=OneWay}">
                             <StackPanel Spacing="2">
-                                <TextBlock Text="Every feature in Notidesk is free. If it's useful to you, a one-time purchase supports its development." TextWrapping="Wrap" />
+                                <TextBlock x:Uid="Settings_EveryFeatureInNotidesk" Text="Every feature in Notidesk is free. If it's useful to you, a one-time purchase supports its development." TextWrapping="Wrap" />
                                 <TextBlock
+                                    x:Uid="Settings_SupportersGetAThank"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                     Style="{StaticResource CaptionTextBlockStyle}"
                                     Text="Supporters get a thank-you badge here. Nothing else changes."
@@ -604,7 +672,7 @@
                     Style="{StaticResource CaptionTextBlockStyle}">
                     <Run Text="{x:Bind ViewModel.AppVersion}" />
                     <LineBreak />
-                    <Run Text="A desktop client for" />
+                    <Run x:Uid="Settings_ADesktopClientFor" Text="A desktop client for" />
                     <Hyperlink NavigateUri="https://ntfy.sh">ntfy.sh</Hyperlink>
                 </TextBlock>
             </StackPanel>

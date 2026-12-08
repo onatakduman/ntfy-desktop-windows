@@ -45,7 +45,7 @@ public static class XamlHelpers
 
     // Muting only silences toasts; the topic keeps streaming and recording history.
     public static string MuteTooltip(bool isMuted) =>
-        isMuted ? "Unmute notifications" : "Mute notifications";
+        Loc.S(isMuted ? "Mute_Unmute" : "Mute_Mute");
 
     public static InfoBarSeverity ErrorToSeverity(bool isError) =>
         isError ? InfoBarSeverity.Error : InfoBarSeverity.Success;

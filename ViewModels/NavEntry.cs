@@ -63,7 +63,7 @@ public partial class NavEntry : ObservableObject
 
     public bool HasUnread => UnreadCount > 0;
 
-    public string Title => Subscription?.DisplayLabel ?? "All notifications";
+    public string Title => Subscription?.DisplayLabel ?? Loc.S("All_Title");
 
     public string Subtitle
     {
@@ -71,7 +71,7 @@ public partial class NavEntry : ObservableObject
         {
             if (Subscription is null)
             {
-                return "Every subscribed topic";
+                return Loc.S("All_Subtitle");
             }
             if (Uri.TryCreate(Subscription.ServerUrl, UriKind.Absolute, out var uri))
             {
@@ -96,7 +96,7 @@ public partial class NavEntry : ObservableObject
     public bool IsMuted => Subscription?.IsMuted ?? false;
 
     /// <summary>Context-menu label that flips with mute state.</summary>
-    public string MuteLabel => IsMuted ? "Unmute notifications" : "Mute notifications";
+    public string MuteLabel => Loc.S(IsMuted ? "Mute_Unmute" : "Mute_Mute");
 
     public ConnectionStatus Status => Subscription?.Status ?? ConnectionStatus.Connected;
 

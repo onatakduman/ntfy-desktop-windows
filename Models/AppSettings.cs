@@ -48,6 +48,12 @@ public sealed class AppSettings
     public int MinNotificationPriority { get; set; } = 1;
 
     /// <summary>
+    /// UI language: null follows Windows, otherwise "en-US" or "tr-TR". Applied at
+    /// startup (see Program), so a change takes effect after a restart.
+    /// </summary>
+    public string? Language { get; set; }
+
+    /// <summary>
     /// Message feed order: newest on top (default, like ntfy's web and Android apps)
     /// or oldest on top (chat style). Settings files without it get the default.
     /// </summary>

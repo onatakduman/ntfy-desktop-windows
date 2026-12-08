@@ -53,6 +53,8 @@ public static class Program
             return 0;
         }
 
+        ApplyLanguageOverride();
+
         Application.Start(p =>
         {
             var context = new DispatcherQueueSynchronizationContext(DispatcherQueue.GetForCurrentThread());
@@ -61,6 +63,23 @@ public static class Program
         });
 
         return 0;
+    }
+
+    /// <summary>
+    /// Applies the language chosen in Settings before any UI or string loads, so
+    /// x:Uid lookups and <see cref="Services.Loc"/> use it. Empty follows Windows.
+    /// </summary>
+    private static void ApplyLanguageOverride()
+    {
+        try
+        {
+            var language = new Services.PersistenceService().LoadSettings().Language;
+            Microsoft.Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = language ?? string.Empty;
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Applying the language override failed: {ex.Message}");
+        }
     }
 
     /// <summary>

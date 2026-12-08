@@ -17,6 +17,7 @@
     <ScrollViewer>
         <StackPanel Width="380" Spacing="14">
             <TextBlock
+                x:Uid="SubscribeDlg_TopicsMayNotBe"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                 Text="Topics may not be password-protected, so choose a name that's not easy to guess."
                 TextWrapping="Wrap" />
@@ -27,12 +28,14 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <TextBox
+                    x:Uid="SubscribeDlg_Topic"
                     Grid.Column="0"
                     AutomationProperties.AutomationId="EditTopic"
                     Header="Topic"
                     PlaceholderText="my-topic"
                     Text="{x:Bind ViewModel.Topic, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                 <Button
+                    x:Uid="SubscribeDlg_GenerateName"
                     Grid.Column="1"
                     VerticalAlignment="Bottom"
                     AutomationProperties.AutomationId="GenerateNameButton"
@@ -49,6 +52,7 @@
 
             <!--  Server / account picker: ntfy.sh, a saved account, or another server.  -->
             <ComboBox
+                x:Uid="SubscribeDlg_ServerAccount"
                 AutomationProperties.AutomationId="EditAccount"
                 HorizontalAlignment="Stretch"
                 Header="Server / account"
@@ -57,6 +61,7 @@
 
             <!--  Custom server URL + manual auth: only for "Use another server…".  -->
             <TextBox
+                x:Uid="SubscribeDlg_ServiceURL"
                 AutomationProperties.AutomationId="EditServerUrl"
                 Header="Service URL"
                 PlaceholderText="https://ntfy.example.com"
@@ -64,17 +69,19 @@
                 Visibility="{x:Bind helpers:XamlHelpers.BoolToVisibility(ViewModel.ShowServerField), Mode=OneWay}" />
 
             <ComboBox
+                x:Uid="SubscribeDlg_Authentication"
                 AutomationProperties.AutomationId="EditAuthMode"
                 HorizontalAlignment="Stretch"
                 Header="Authentication"
                 SelectedIndex="{x:Bind ViewModel.AuthIndex, Mode=TwoWay}"
                 Visibility="{x:Bind helpers:XamlHelpers.BoolToVisibility(ViewModel.ShowManualAuth), Mode=OneWay}">
-                <ComboBoxItem Content="No authentication" />
-                <ComboBoxItem Content="Access token" />
-                <ComboBoxItem Content="Username &amp; password" />
+                <ComboBoxItem x:Uid="SubscribeDlg_NoAuthentication" Content="No authentication" />
+                <ComboBoxItem x:Uid="SubscribeDlg_AccessToken" Content="Access token" />
+                <ComboBoxItem x:Uid="SubscribeDlg_UsernameAmpPassword" Content="Username &amp; password" />
             </ComboBox>
 
             <TextBox
+                x:Uid="SubscribeDlg_AccessToken2"
                 AutomationProperties.AutomationId="EditToken"
                 Header="Access token"
                 PlaceholderText="tk_..."
@@ -82,12 +89,14 @@
                 Visibility="{x:Bind helpers:XamlHelpers.BoolToVisibility(ViewModel.ShowTokenField), Mode=OneWay}" />
 
             <TextBox
+                x:Uid="SubscribeDlg_Username"
                 AutomationProperties.AutomationId="EditUsername"
                 Header="Username"
                 Text="{x:Bind ViewModel.Username, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                 Visibility="{x:Bind helpers:XamlHelpers.BoolToVisibility(ViewModel.ShowUserPassFields), Mode=OneWay}" />
 
             <PasswordBox
+                x:Uid="SubscribeDlg_Password"
                 AutomationProperties.AutomationId="EditPassword"
                 Header="Password"
                 Password="{x:Bind ViewModel.Password, Mode=TwoWay}"

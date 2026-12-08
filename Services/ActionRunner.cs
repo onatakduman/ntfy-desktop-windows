@@ -49,10 +49,10 @@ public static class ActionRunner
 
     private static async Task<bool> SendHttpAsync(NtfyAction action)
     {
-        var label = string.IsNullOrWhiteSpace(action.Label) ? "Action" : action.Label!;
+        var label = string.IsNullOrWhiteSpace(action.Label) ? Loc.S("Action_DefaultLabel") : action.Label!;
         if (!Uri.TryCreate(action.Url?.Trim(), UriKind.Absolute, out var uri) || !UrlLauncher.IsWeb(uri))
         {
-            App.Notifications.ShowInfo($"{label} failed", "The action has no valid http(s) URL.");
+            App.Notifications.ShowInfo(Loc.F("Action_Failed", label), Loc.S("Action_NoUrl"));
             return false;
         }
 
@@ -86,8 +86,8 @@ public static class ActionRunner
             if (!response.IsSuccessStatusCode)
             {
                 App.Notifications.ShowInfo(
-                    $"{label} failed",
-                    $"{uri.Host} answered HTTP {(int)response.StatusCode} {response.ReasonPhrase}.");
+                    Loc.F("Action_Failed", label),
+                    Loc.F("Action_HttpStatus", uri.Host, (int)response.StatusCode, response.ReasonPhrase));
                 return false;
             }
             return true;
@@ -95,7 +95,7 @@ public static class ActionRunner
         catch (Exception ex)
         {
             Debug.WriteLine($"HTTP action failed: {ex.Message}");
-            App.Notifications.ShowInfo($"{label} failed", ex.Message);
+            App.Notifications.ShowInfo(Loc.F("Action_Failed", label), ex.Message);
             return false;
         }
     }
