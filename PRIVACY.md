@@ -54,4 +54,4 @@ If this policy changes, the new version will be published at this address with a
 ## Contact
 
 Questions about privacy can be filed as an issue at
-[github.com/onatakduman/ntfy-desktop-windows/issues](https://github.com/onatakduman/ntfy-desktop-windows/issues).
+[github.com/onatakduman/notidesk-windows/issues](https://github.com/onatakduman/notidesk-windows/issues).

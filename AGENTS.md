@@ -147,7 +147,7 @@ the Partner Center–linked tenant).
   creates a new key in Partner Center (Account settings → User management → Microsoft
   Entra applications → Notidesk - Store Release → Add new key) and runs:
   ```bash
-  gh secret set MSSTORE_CLIENT_SECRET --repo onatakduman/ntfy-desktop-windows
+  gh secret set MSSTORE_CLIENT_SECRET --repo onatakduman/notidesk-windows
   ```
 - `devcert.pfx` is a local signing certificate for sideload testing; it is gitignored
   and must stay out of commits.
