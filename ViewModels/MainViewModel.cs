@@ -80,7 +80,7 @@ public partial class MainViewModel : ObservableObject
 
     public Subscription? SelectedSubscription => SelectedEntry?.Subscription;
 
-    public string SelectedTitle => SelectedEntry?.Title ?? "All notifications";
+    public string SelectedTitle => SelectedEntry?.Title ?? Loc.S("All_Title");
 
     public string SelectedSubtitle
     {
@@ -229,7 +229,7 @@ public partial class MainViewModel : ObservableObject
     {
         if (!Entries.Any(en => en.IsHeader))
         {
-            Entries.Insert(Entries.Count > 0 ? 1 : 0, NavEntry.CreateHeader("Subscribed topics"));
+            Entries.Insert(Entries.Count > 0 ? 1 : 0, NavEntry.CreateHeader(Loc.S("Sidebar_SubscribedTopics")));
         }
     }
 
@@ -330,7 +330,7 @@ public partial class MainViewModel : ObservableObject
         }
         if (_manager.Subscriptions.Count > 0)
         {
-            Entries.Add(NavEntry.CreateHeader("Subscribed topics"));
+            Entries.Add(NavEntry.CreateHeader(Loc.S("Sidebar_SubscribedTopics")));
             foreach (var sub in _manager.Subscriptions)
             {
                 Entries.Add(new NavEntry(sub));

@@ -134,7 +134,7 @@ public sealed class NotificationService
                 for (var i = 0; i < message.Actions!.Count && count < 3; i++)
                 {
                     var action = message.Actions[i];
-                    var label = string.IsNullOrWhiteSpace(action.Label) ? "Open" : action.Label!;
+                    var label = string.IsNullOrWhiteSpace(action.Label) ? Loc.S("Action_Open") : action.Label!;
                     switch (action.Action?.Trim().ToLowerInvariant())
                     {
                         case "view" when UrlLauncher.ToSafeUri(action.Url) is { } aUri:
@@ -320,12 +320,12 @@ public sealed class NotificationService
     {
         AppNotificationSetting.Enabled => null,
         AppNotificationSetting.DisabledForApplication =>
-            "Notifications for Notidesk are turned off in Windows Settings. Messages still arrive here, but no toasts appear.",
+            Loc.S("Blocked_App"),
         AppNotificationSetting.DisabledForUser =>
-            "All notifications are turned off in Windows Settings. Messages still arrive here, but no toasts appear.",
+            Loc.S("Blocked_User"),
         AppNotificationSetting.DisabledByGroupPolicy =>
-            "Notifications are turned off by your organization's policy. Messages still arrive here, but no toasts appear.",
-        _ => "Windows can't show notifications for Notidesk right now. Messages still arrive here.",
+            Loc.S("Blocked_Policy"),
+        _ => Loc.S("Blocked_Other"),
     };
 
     /// <summary>

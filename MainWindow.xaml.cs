@@ -248,8 +248,8 @@ public sealed partial class MainWindow : Window
             // filtered out like other messages published from this app.
             await App.Subscriptions.PublishQuickAsync(
                 sub.ServerUrl, sub.Topic,
-                "This is a test notification sent from Notidesk.",
-                title: "Test", priority: 3, tags: "white_check_mark", notifySelf: true);
+                Loc.S("TestNotification_Message"),
+                title: Loc.S("TestNotification_Title"), priority: 3, tags: "white_check_mark", notifySelf: true);
         }
     }
 
@@ -278,10 +278,10 @@ public sealed partial class MainWindow : Window
 
         var confirm = new ContentDialog
         {
-            Title = "Unsubscribe",
-            Content = $"Stop streaming and remove '{sub.DisplayLabel}'? Its message history will also be removed.",
-            PrimaryButtonText = "Unsubscribe",
-            CloseButtonText = "Cancel",
+            Title = Loc.S("Unsubscribe_Title"),
+            Content = Loc.F("Unsubscribe_Confirm", sub.DisplayLabel),
+            PrimaryButtonText = Loc.S("Unsubscribe_Title"),
+            CloseButtonText = Loc.S("Common_Cancel"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = Content.XamlRoot,
         };

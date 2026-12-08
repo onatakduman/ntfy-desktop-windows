@@ -41,6 +41,8 @@ public partial class SettingsPageViewModel : ObservableObject
         RebuildSoundLists();
         MinPriorityIndex = System.Math.Clamp(s.MinNotificationPriority - 1, 0, 4);
         MessageOrderIndex = s.NewestFirst ? 0 : 1;
+        LanguageIndex = Math.Max(0, Array.IndexOf(LanguageCodes, s.Language ?? string.Empty));
+        _startupLanguageIndex = LanguageIndex;
         _loading = false;
 
         RefreshNotificationPermission();
@@ -74,7 +76,7 @@ public partial class SettingsPageViewModel : ObservableObject
     public partial bool IsSupporter { get; set; }
 
     [ObservableProperty]
-    public partial string SupporterButtonText { get; set; } = "Become a Supporter";
+    public partial string SupporterButtonText { get; set; } = Loc.S("Supporter_Button");
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(PurchaseSupporterCommand))]
@@ -95,8 +97,8 @@ public partial class SettingsPageViewModel : ObservableObject
         IsSupporter = supporter.IsSupporter;
         ShowSupporterCard = supporter.IsSupporter || supporter.IsAvailable;
         SupporterButtonText = supporter.FormattedPrice is { } price
-            ? $"Become a Supporter – {price}"
-            : "Become a Supporter";
+            ? Loc.F("Supporter_ButtonWithPrice", price)
+            : Loc.S("Supporter_Button");
     }
 
     private bool CanPurchaseSupporter() => !IsPurchasingSupporter;
@@ -146,7 +148,7 @@ public partial class SettingsPageViewModel : ObservableObject
         {
             System.Diagnostics.Debug.WriteLine($"StartupTask lookup failed: {ex.Message}");
             CanChangeLaunchAtStartup = false;
-            StartupStatusText = "Not available in this build of the app.";
+            StartupStatusText = Loc.S("Startup_NotAvailable");
         }
     }
 
@@ -190,9 +192,9 @@ public partial class SettingsPageViewModel : ObservableObject
             StartupStatusText = state switch
             {
                 StartupTaskState.DisabledByUser =>
-                    "Turned off in Windows. Re-enable Notidesk under Settings > Apps > Startup (or Task Manager > Startup apps).",
-                StartupTaskState.DisabledByPolicy => "Turned off by your organization's policy.",
-                StartupTaskState.EnabledByPolicy => "Turned on by your organization's policy.",
+                    Loc.S("Startup_DisabledByUser"),
+                StartupTaskState.DisabledByPolicy => Loc.S("Startup_DisabledByPolicy"),
+                StartupTaskState.EnabledByPolicy => Loc.S("Startup_EnabledByPolicy"),
                 _ => null,
             };
         }
@@ -351,6 +353,34 @@ public partial class SettingsPageViewModel : ObservableObject
         Persist();
     }
 
+    // --- Language ---
+
+    /// <summary>Language picker values: follow Windows, English, Turkish.</summary>
+    private static readonly string[] LanguageCodes = { string.Empty, "en-US", "tr-TR" };
+
+    /// <summary>The language this run of the app started with.</summary>
+    private readonly int _startupLanguageIndex;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(LanguageRestartNeeded))]
+    public partial int LanguageIndex { get; set; }
+
+    /// <summary>True when the chosen language differs from the one the app started with.</summary>
+    public bool LanguageRestartNeeded => LanguageIndex != _startupLanguageIndex;
+
+    partial void OnLanguageIndexChanged(int value)
+    {
+        if (_loading || value < 0 || value >= LanguageCodes.Length)
+        {
+            return;
+        }
+        App.Settings.Language = value == 0 ? null : LanguageCodes[value];
+        Persist();
+    }
+
+    [RelayCommand]
+    private void RestartNow() => App.RestartApplication();
+
     /// <summary>The subscribed topics, shown as a management list.</summary>
     public ObservableCollection<Subscription> Subscriptions => App.Subscriptions.Subscriptions;
 
@@ -387,7 +417,7 @@ public partial class SettingsPageViewModel : ObservableObject
     /// <summary>The credential currently being edited (null when adding a new one).</summary>
     private ServerCredential? _editingCredential;
 
-    public string CredFormTitle => _editingCredential is null ? "Add user" : "Edit user";
+    public string CredFormTitle => Loc.S(_editingCredential is null ? "Credential_AddTitle" : "Credential_EditTitle");
 
     public bool ShowCredToken => CredAuthIndex == 0;
 
@@ -453,19 +483,19 @@ public partial class SettingsPageViewModel : ObservableObject
         if (string.IsNullOrWhiteSpace(server) ||
             (!server.StartsWith("http://") && !server.StartsWith("https://")))
         {
-            CredError = "Server URL must start with http:// or https://.";
+            CredError = Loc.S("Subscribe_ErrorServerUrl");
             return false;
         }
 
         var mode = CredAuthIndex == 0 ? AuthMode.Token : AuthMode.UsernamePassword;
         if (mode == AuthMode.Token && string.IsNullOrWhiteSpace(CredToken))
         {
-            CredError = "Access token is required.";
+            CredError = Loc.S("Credential_ErrorToken");
             return false;
         }
         if (mode == AuthMode.UsernamePassword && string.IsNullOrWhiteSpace(CredUsername))
         {
-            CredError = "Username is required.";
+            CredError = Loc.S("Credential_ErrorUsername");
             return false;
         }
         CredError = null;
@@ -519,19 +549,19 @@ public partial class SettingsPageViewModel : ObservableObject
         if (string.IsNullOrWhiteSpace(server) ||
             (!server.StartsWith("http://") && !server.StartsWith("https://")))
         {
-            CredError = "Server URL must start with http:// or https://.";
+            CredError = Loc.S("Subscribe_ErrorServerUrl");
             return;
         }
 
         var mode = CredAuthIndex == 0 ? AuthMode.Token : AuthMode.UsernamePassword;
         if (mode == AuthMode.Token && string.IsNullOrWhiteSpace(CredToken))
         {
-            CredError = "Access token is required.";
+            CredError = Loc.S("Credential_ErrorToken");
             return;
         }
         if (mode == AuthMode.UsernamePassword && string.IsNullOrWhiteSpace(CredUsername))
         {
-            CredError = "Username is required.";
+            CredError = Loc.S("Credential_ErrorUsername");
             return;
         }
 

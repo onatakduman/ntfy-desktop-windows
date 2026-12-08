@@ -178,6 +178,34 @@ public partial class App : Application
         (Window as MainWindow)?.ShowAndActivate();
     }
 
+    /// <summary>
+    /// Saves state and starts Notidesk again (used to apply a new UI language).
+    /// </summary>
+    public static async void RestartApplication()
+    {
+        try
+        {
+            Subscriptions.StopAll();
+            await Subscriptions.FlushMessagesAsync();
+            await Persistence.SaveSettingsAsync(Settings);
+            Notifications.Unregister();
+            // Let the new process become the main instance right away.
+            AppInstance.GetCurrent().UnregisterKey();
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Preparing the restart failed: {ex.Message}");
+        }
+
+        (Window as MainWindow)?.ForceClose();
+        var reason = AppInstance.Restart(string.Empty);
+
+        // Restart only returns if it failed. Streaming is already stopped, so exit;
+        // the next launch uses the new language.
+        System.Diagnostics.Debug.WriteLine($"Restart failed: {reason}");
+        Current.Exit();
+    }
+
     /// <summary>Persists state and exits the process for real (tray "Exit").</summary>
     public static async void ExitApplication()
     {

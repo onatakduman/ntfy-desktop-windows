@@ -32,6 +32,21 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="Action_DefaultLabel" xml:space="preserve">
+    <value>Eylem</value>
+  </data>
+  <data name="Action_Failed" xml:space="preserve">
+    <value>{0} başarısız oldu</value>
+  </data>
+  <data name="Action_HttpStatus" xml:space="preserve">
+    <value>{0} HTTP {1} {2} yanıtını verdi.</value>
+  </data>
+  <data name="Action_NoUrl" xml:space="preserve">
+    <value>Eylemin geçerli bir http(s) URL'si yok.</value>
+  </data>
+  <data name="Action_Open" xml:space="preserve">
+    <value>Aç</value>
+  </data>
   <data name="Agent_Copied" xml:space="preserve">
     <value>Panoya kopyalandı.</value>
   </data>
@@ -104,6 +119,12 @@
   <data name="AgentTopicLabel.Text" xml:space="preserve">
     <value>Konu</value>
   </data>
+  <data name="All_Subtitle" xml:space="preserve">
+    <value>Abone olunan tüm konular</value>
+  </data>
+  <data name="All_Title" xml:space="preserve">
+    <value>Tüm bildirimler</value>
+  </data>
   <data name="Appearance_AutomaticColor" xml:space="preserve">
     <value>Otomatik renk</value>
   </data>
@@ -116,8 +137,107 @@
   <data name="AppearanceHeader.Text" xml:space="preserve">
     <value>Görünüm</value>
   </data>
+  <data name="Blocked_App" xml:space="preserve">
+    <value>Notidesk bildirimleri Windows Ayarları'nda kapalı. Mesajlar yine buraya gelir ama bildirim gösterilmez.</value>
+  </data>
+  <data name="Blocked_Other" xml:space="preserve">
+    <value>Windows şu anda Notidesk bildirimlerini gösteremiyor. Mesajlar yine buraya gelir.</value>
+  </data>
+  <data name="Blocked_Policy" xml:space="preserve">
+    <value>Bildirimler kuruluşunuzun ilkesi tarafından kapatıldı. Mesajlar yine buraya gelir ama bildirim gösterilmez.</value>
+  </data>
+  <data name="Blocked_User" xml:space="preserve">
+    <value>Tüm bildirimler Windows Ayarları'nda kapalı. Mesajlar yine buraya gelir ama bildirim gösterilmez.</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Vazgeç</value>
+  </data>
   <data name="Common_Save" xml:space="preserve">
     <value>Kaydet</value>
+  </data>
+  <data name="Credential_AddTitle" xml:space="preserve">
+    <value>Kullanıcı ekle</value>
+  </data>
+  <data name="Credential_EditTitle" xml:space="preserve">
+    <value>Kullanıcıyı düzenle</value>
+  </data>
+  <data name="Credential_ErrorToken" xml:space="preserve">
+    <value>Erişim belirteci gerekli.</value>
+  </data>
+  <data name="Credential_ErrorUsername" xml:space="preserve">
+    <value>Kullanıcı adı gerekli.</value>
+  </data>
+  <data name="CredentialDlg_AccessToken.Content" xml:space="preserve">
+    <value>Erişim belirteci</value>
+  </data>
+  <data name="CredentialDlg_AccessToken2.Header" xml:space="preserve">
+    <value>Erişim belirteci</value>
+  </data>
+  <data name="CredentialDlg_AccessToken2.PlaceholderText" xml:space="preserve">
+    <value>tk_...</value>
+  </data>
+  <data name="CredentialDlg_Method.Header" xml:space="preserve">
+    <value>Yöntem</value>
+  </data>
+  <data name="CredentialDlg_Password.Header" xml:space="preserve">
+    <value>Parola</value>
+  </data>
+  <data name="CredentialDlg_Save.PrimaryButtonText" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="CredentialDlg_Save.SecondaryButtonText" xml:space="preserve">
+    <value>Vazgeç</value>
+  </data>
+  <data name="CredentialDlg_ServiceURL.Header" xml:space="preserve">
+    <value>Hizmet URL'si</value>
+  </data>
+  <data name="CredentialDlg_ServiceURL.PlaceholderText" xml:space="preserve">
+    <value>https://ntfy.example.com</value>
+  </data>
+  <data name="CredentialDlg_TheseCredentialsAreUsed.Text" xml:space="preserve">
+    <value>Bu oturum bilgileri, bu sunucuya abone olurken veya yayımlarken otomatik olarak kullanılır.</value>
+  </data>
+  <data name="CredentialDlg_Username.Header" xml:space="preserve">
+    <value>Kullanıcı adı</value>
+  </data>
+  <data name="CredentialDlg_UsernameAmpPassword.Content" xml:space="preserve">
+    <value>Kullanıcı adı ve parola</value>
+  </data>
+  <data name="MainWindow_ClearAllNotifications.Text" xml:space="preserve">
+    <value>Tüm bildirimleri temizle</value>
+  </data>
+  <data name="MainWindow_Exit.Text" xml:space="preserve">
+    <value>Çıkış</value>
+  </data>
+  <data name="MainWindow_More.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Diğer</value>
+  </data>
+  <data name="MainWindow_Open.Text" xml:space="preserve">
+    <value>Aç</value>
+  </data>
+  <data name="MainWindow_PublishNotification.Text" xml:space="preserve">
+    <value>Bildirim yayımla</value>
+  </data>
+  <data name="MainWindow_SendAMessageTo.Text" xml:space="preserve">
+    <value>Bir konuya mesaj gönderin</value>
+  </data>
+  <data name="MainWindow_SendTestNotification.Text" xml:space="preserve">
+    <value>Test bildirimi gönder</value>
+  </data>
+  <data name="MainWindow_Settings.Text" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="MainWindow_SubscribeToTopic.Text" xml:space="preserve">
+    <value>Konuya abone ol</value>
+  </data>
+  <data name="MainWindow_Unsubscribe.Text" xml:space="preserve">
+    <value>Abonelikten çık</value>
+  </data>
+  <data name="Mute_Mute" xml:space="preserve">
+    <value>Bildirimleri sessize al</value>
+  </data>
+  <data name="Mute_Unmute" xml:space="preserve">
+    <value>Bildirimlerin sesini aç</value>
   </data>
   <data name="NoResultsTitle.Text" xml:space="preserve">
     <value>Sonuç yok</value>
@@ -137,6 +257,264 @@
   <data name="SearchBox.PlaceholderText" xml:space="preserve">
     <value>Mesajlarda ara</value>
   </data>
+  <data name="Send_ErrorRequired" xml:space="preserve">
+    <value>Sunucu ve konu gerekli.</value>
+  </data>
+  <data name="Send_Failed" xml:space="preserve">
+    <value>Yayımlanamadı: {0}</value>
+  </data>
+  <data name="Send_Published" xml:space="preserve">
+    <value>{0} konusuna yayımlandı.</value>
+  </data>
+  <data name="SendDlg_AttachFileByURL.Header" xml:space="preserve">
+    <value>URL ile dosya ekle</value>
+  </data>
+  <data name="SendDlg_AttachFileByURL.PlaceholderText" xml:space="preserve">
+    <value>https://example.com/file.zip</value>
+  </data>
+  <data name="SendDlg_AttachLocalFile.Text" xml:space="preserve">
+    <value>Yerel dosya ekle</value>
+  </data>
+  <data name="SendDlg_Browse.Content" xml:space="preserve">
+    <value>Gözat…</value>
+  </data>
+  <data name="SendDlg_Clear.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Temizle</value>
+  </data>
+  <data name="SendDlg_ClickURL.Header" xml:space="preserve">
+    <value>Tıklama URL'si</value>
+  </data>
+  <data name="SendDlg_ClickURL.PlaceholderText" xml:space="preserve">
+    <value>https://example.com</value>
+  </data>
+  <data name="SendDlg_DefaultPriority.Content" xml:space="preserve">
+    <value>Varsayılan öncelik</value>
+  </data>
+  <data name="SendDlg_DelayDelivery.Header" xml:space="preserve">
+    <value>Gönderimi geciktir</value>
+  </data>
+  <data name="SendDlg_DelayDelivery.PlaceholderText" xml:space="preserve">
+    <value>30min veya "tomorrow, 10am"</value>
+  </data>
+  <data name="SendDlg_FilenameOptional.Header" xml:space="preserve">
+    <value>Dosya adı (isteğe bağlı)</value>
+  </data>
+  <data name="SendDlg_ForAllSendFeatures.Text" xml:space="preserve">
+    <value>Tüm gönderme özellikleri ve örnekler için</value>
+  </data>
+  <data name="SendDlg_FormatAsMarkdown.Content" xml:space="preserve">
+    <value>Markdown olarak biçimlendir</value>
+  </data>
+  <data name="SendDlg_ForwardToEmail.Header" xml:space="preserve">
+    <value>E-postaya ilet</value>
+  </data>
+  <data name="SendDlg_ForwardToEmail.PlaceholderText" xml:space="preserve">
+    <value>siz@example.com</value>
+  </data>
+  <data name="SendDlg_HighPriority.Content" xml:space="preserve">
+    <value>Yüksek öncelik</value>
+  </data>
+  <data name="SendDlg_LowPriority.Content" xml:space="preserve">
+    <value>Düşük öncelik</value>
+  </data>
+  <data name="SendDlg_MaxPriority.Content" xml:space="preserve">
+    <value>En yüksek öncelik</value>
+  </data>
+  <data name="SendDlg_Message.Header" xml:space="preserve">
+    <value>Mesaj</value>
+  </data>
+  <data name="SendDlg_Message.PlaceholderText" xml:space="preserve">
+    <value>Ne göndermek istiyorsunuz?</value>
+  </data>
+  <data name="SendDlg_MinPriority.Content" xml:space="preserve">
+    <value>En düşük öncelik</value>
+  </data>
+  <data name="SendDlg_NoFileChosen.PlaceholderText" xml:space="preserve">
+    <value>Dosya seçilmedi</value>
+  </data>
+  <data name="SendDlg_OtherFeatures.Header" xml:space="preserve">
+    <value>Diğer özellikler</value>
+  </data>
+  <data name="SendDlg_Priority.Header" xml:space="preserve">
+    <value>Öncelik</value>
+  </data>
+  <data name="SendDlg_PublishAnotherKeepDialog.Content" xml:space="preserve">
+    <value>Bir tane daha yayımla (pencere açık kalsın)</value>
+  </data>
+  <data name="SendDlg_PublishDocsEnd.Text" xml:space="preserve">
+    <value> bakın.</value>
+  </data>
+  <data name="SendDlg_PublishDocsLink.Text" xml:space="preserve">
+    <value>ntfy yayımlama belgelerine</value>
+  </data>
+  <data name="SendDlg_PublishNotification.PrimaryButtonText" xml:space="preserve">
+    <value>Yayımla</value>
+  </data>
+  <data name="SendDlg_PublishNotification.SecondaryButtonText" xml:space="preserve">
+    <value>Vazgeç</value>
+  </data>
+  <data name="SendDlg_PublishNotification.Title" xml:space="preserve">
+    <value>Bildirim yayımla</value>
+  </data>
+  <data name="SendDlg_ServiceURL.Header" xml:space="preserve">
+    <value>Hizmet URL'si</value>
+  </data>
+  <data name="SendDlg_SubscribedTopic.Header" xml:space="preserve">
+    <value>Abone olunan konu</value>
+  </data>
+  <data name="SendDlg_SubscribedTopic.PlaceholderText" xml:space="preserve">
+    <value>Abone olduğunuz bir konuyu seçin veya aşağıya sunucu ve konu yazın</value>
+  </data>
+  <data name="SendDlg_TagsAmpEmojisComma.Header" xml:space="preserve">
+    <value>Etiketler ve emojiler (virgülle ayrılmış)</value>
+  </data>
+  <data name="SendDlg_TagsAmpEmojisComma.PlaceholderText" xml:space="preserve">
+    <value>warning, skull, backup</value>
+  </data>
+  <data name="SendDlg_TitleOptional.Header" xml:space="preserve">
+    <value>Başlık (isteğe bağlı)</value>
+  </data>
+  <data name="SendDlg_TopicName.Header" xml:space="preserve">
+    <value>Konu adı</value>
+  </data>
+  <data name="SendDlg_TopicName.PlaceholderText" xml:space="preserve">
+    <value>ör. phil_alerts</value>
+  </data>
+  <data name="Settings_Add.Content" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="Settings_ADesktopClientFor.Text" xml:space="preserve">
+    <value>Şunun için bir masaüstü istemcisi:</value>
+  </data>
+  <data name="Settings_Appearance.Text" xml:space="preserve">
+    <value>Görünüm</value>
+  </data>
+  <data name="Settings_Authentication.Text" xml:space="preserve">
+    <value>Kimlik doğrulama</value>
+  </data>
+  <data name="Settings_BackgroundNotifications.Text" xml:space="preserve">
+    <value>Arka plan bildirimleri</value>
+  </data>
+  <data name="Settings_ClosingTheWindowHides.Text" xml:space="preserve">
+    <value>Pencereyi kapatmak onu gizler ve mesajlar gelmeye devam eder.</value>
+  </data>
+  <data name="Settings_Dark.Content" xml:space="preserve">
+    <value>Koyu</value>
+  </data>
+  <data name="Settings_DefaultAndAbove.Content" xml:space="preserve">
+    <value>Varsayılan ve üstü</value>
+  </data>
+  <data name="Settings_DefaultServerURL.Text" xml:space="preserve">
+    <value>Varsayılan sunucu URL'si</value>
+  </data>
+  <data name="Settings_Edit.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Düzenle</value>
+  </data>
+  <data name="Settings_EveryFeatureInNotidesk.Text" xml:space="preserve">
+    <value>Notidesk'in tüm özellikleri ücretsizdir. İşinize yarıyorsa, tek seferlik bir satın alma geliştirilmesine destek olur.</value>
+  </data>
+  <data name="Settings_HighAndAbove.Content" xml:space="preserve">
+    <value>Yüksek ve üstü</value>
+  </data>
+  <data name="Settings_KeepRunningInThe.Text" xml:space="preserve">
+    <value>Bildirim alanında çalışmaya devam et</value>
+  </data>
+  <data name="Settings_LaunchWhenYouSign.Text" xml:space="preserve">
+    <value>Oturum açtığınızda bildirim alanında simge durumunda başlar.</value>
+  </data>
+  <data name="Settings_Light.Content" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="Settings_LightDarkOrFollow.Text" xml:space="preserve">
+    <value>Açık, koyu veya sistemi izle.</value>
+  </data>
+  <data name="Settings_LowAndAbove.Content" xml:space="preserve">
+    <value>Düşük ve üstü</value>
+  </data>
+  <data name="Settings_MaximumStoredMessages.Text" xml:space="preserve">
+    <value>Saklanan en fazla mesaj</value>
+  </data>
+  <data name="Settings_MaxOnly.Content" xml:space="preserve">
+    <value>Yalnızca en yüksek</value>
+  </data>
+  <data name="Settings_MessageOrder.Text" xml:space="preserve">
+    <value>Mesaj sırası</value>
+  </data>
+  <data name="Settings_MinAndAbove.Content" xml:space="preserve">
+    <value>En düşük ve üstü</value>
+  </data>
+  <data name="Settings_MinimumPriority.Text" xml:space="preserve">
+    <value>En düşük öncelik</value>
+  </data>
+  <data name="Settings_NewestOnTop.Content" xml:space="preserve">
+    <value>En yeni üstte</value>
+  </data>
+  <data name="Settings_NotideskSupporter.Text" xml:space="preserve">
+    <value>Notidesk Destekçisi</value>
+  </data>
+  <data name="Settings_NotificationSound.Text" xml:space="preserve">
+    <value>Bildirim sesi</value>
+  </data>
+  <data name="Settings_OldestMessagesAreDropped.Text" xml:space="preserve">
+    <value>Bu sınırın ötesindeki en eski mesajlar silinir.</value>
+  </data>
+  <data name="Settings_OldestOnTop.Content" xml:space="preserve">
+    <value>En eski üstte</value>
+  </data>
+  <data name="Settings_OnlyShowNotificationsAt.Text" xml:space="preserve">
+    <value>Yalnızca bu öncelikte veya daha yüksek öncelikteki bildirimleri göster.</value>
+  </data>
+  <data name="Settings_OpenNotificationSettings.Content" xml:space="preserve">
+    <value>Bildirim ayarlarını aç</value>
+  </data>
+  <data name="Settings_PreFilledWhenSubscribing.Text" xml:space="preserve">
+    <value>Abone olurken veya gönderirken önceden doldurulur.</value>
+  </data>
+  <data name="Settings_RaiseAWindowsToast.Text" xml:space="preserve">
+    <value>Gelen her mesaj için bir Windows bildirimi göster.</value>
+  </data>
+  <data name="Settings_Remove.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="Settings_SavedCredentialsAreUsed.Text" xml:space="preserve">
+    <value>Kayıtlı oturum bilgileri, eşleşen sunucularda otomatik olarak kullanılır.</value>
+  </data>
+  <data name="Settings_Settings.Text" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="Settings_SoundPlayedWhenA.Text" xml:space="preserve">
+    <value>Yeni bir bildirim geldiğinde çalan ses.</value>
+  </data>
+  <data name="Settings_StartWithWindows.Text" xml:space="preserve">
+    <value>Windows ile başlat</value>
+  </data>
+  <data name="Settings_SubscribedTopics.Text" xml:space="preserve">
+    <value>Abone olunan konular</value>
+  </data>
+  <data name="Settings_SupportersGetAThank.Text" xml:space="preserve">
+    <value>Destekçiler burada bir teşekkür rozeti görür. Başka hiçbir şey değişmez.</value>
+  </data>
+  <data name="Settings_SupportNotidesk.Text" xml:space="preserve">
+    <value>Notidesk'e destek olun</value>
+  </data>
+  <data name="Settings_System.Content" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="Settings_ThankYouForSupporting.Text" xml:space="preserve">
+    <value>Notidesk'e destek olduğunuz için teşekkürler!</value>
+  </data>
+  <data name="Settings_Unsubscribe.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Abonelikten çık</value>
+  </data>
+  <data name="Settings_WhereTheNewestMessage.Text" xml:space="preserve">
+    <value>En yeni mesajın akışta nerede görüneceği.</value>
+  </data>
+  <data name="Settings_WindowsNotificationsAreOff.Title" xml:space="preserve">
+    <value>Windows bildirimleri kapalı</value>
+  </data>
+  <data name="Settings_YouAreNotSubscribed.Text" xml:space="preserve">
+    <value>Henüz hiçbir konuya abone değilsiniz.</value>
+  </data>
   <data name="SettingsAddSound.Content" xml:space="preserve">
     <value>Ses ekle…</value>
   </data>
@@ -151,6 +529,24 @@
   </data>
   <data name="SettingsHighSoundTitle.Text" xml:space="preserve">
     <value>Yüksek öncelik sesi</value>
+  </data>
+  <data name="SettingsLanguageDescription.Text" xml:space="preserve">
+    <value>Notidesk yeniden başladıktan sonra geçerli olur.</value>
+  </data>
+  <data name="SettingsLanguageRestart.Message" xml:space="preserve">
+    <value>Yeni dili kullanmak için Notidesk'i yeniden başlatın.</value>
+  </data>
+  <data name="SettingsLanguageRestartButton.Content" xml:space="preserve">
+    <value>Şimdi yeniden başlat</value>
+  </data>
+  <data name="SettingsLanguageSystem.Content" xml:space="preserve">
+    <value>Sistem varsayılanı</value>
+  </data>
+  <data name="SettingsLanguageTitle.Text" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="Sidebar_SubscribedTopics" xml:space="preserve">
+    <value>Abone olunan konular</value>
   </data>
   <data name="SidebarConnectAgent.Text" xml:space="preserve">
     <value>Bir ajan bağla…</value>
@@ -191,6 +587,18 @@
   <data name="Sound_SMS" xml:space="preserve">
     <value>SMS</value>
   </data>
+  <data name="Startup_DisabledByPolicy" xml:space="preserve">
+    <value>Kuruluşunuzun ilkesi tarafından kapatıldı.</value>
+  </data>
+  <data name="Startup_DisabledByUser" xml:space="preserve">
+    <value>Windows'ta kapatıldı. Notidesk'i Ayarlar &gt; Uygulamalar &gt; Başlangıç (veya Görev Yöneticisi &gt; Başlangıç uygulamaları) bölümünden yeniden açın.</value>
+  </data>
+  <data name="Startup_EnabledByPolicy" xml:space="preserve">
+    <value>Kuruluşunuzun ilkesi tarafından açıldı.</value>
+  </data>
+  <data name="Startup_NotAvailable" xml:space="preserve">
+    <value>Uygulamanın bu sürümünde kullanılamıyor.</value>
+  </data>
   <data name="Subscribe_Button" xml:space="preserve">
     <value>Abone ol</value>
   </data>
@@ -221,13 +629,139 @@
   <data name="SubscribeDisplayName.Header" xml:space="preserve">
     <value>Görünen ad (isteğe bağlı)</value>
   </data>
+  <data name="SubscribeDlg_AccessToken.Content" xml:space="preserve">
+    <value>Erişim belirteci</value>
+  </data>
+  <data name="SubscribeDlg_AccessToken2.Header" xml:space="preserve">
+    <value>Erişim belirteci</value>
+  </data>
+  <data name="SubscribeDlg_AccessToken2.PlaceholderText" xml:space="preserve">
+    <value>tk_...</value>
+  </data>
+  <data name="SubscribeDlg_Authentication.Header" xml:space="preserve">
+    <value>Kimlik doğrulama</value>
+  </data>
+  <data name="SubscribeDlg_GenerateName.Content" xml:space="preserve">
+    <value>Ad oluştur</value>
+  </data>
+  <data name="SubscribeDlg_NoAuthentication.Content" xml:space="preserve">
+    <value>Kimlik doğrulama yok</value>
+  </data>
+  <data name="SubscribeDlg_Password.Header" xml:space="preserve">
+    <value>Parola</value>
+  </data>
+  <data name="SubscribeDlg_ServerAccount.Header" xml:space="preserve">
+    <value>Sunucu / hesap</value>
+  </data>
+  <data name="SubscribeDlg_ServiceURL.Header" xml:space="preserve">
+    <value>Hizmet URL'si</value>
+  </data>
+  <data name="SubscribeDlg_ServiceURL.PlaceholderText" xml:space="preserve">
+    <value>https://ntfy.example.com</value>
+  </data>
+  <data name="SubscribeDlg_Topic.Header" xml:space="preserve">
+    <value>Konu</value>
+  </data>
+  <data name="SubscribeDlg_Topic.PlaceholderText" xml:space="preserve">
+    <value>konum</value>
+  </data>
+  <data name="SubscribeDlg_TopicsMayNotBe.Text" xml:space="preserve">
+    <value>Konular parola korumalı olmayabilir; bu yüzden tahmin edilmesi zor bir ad seçin.</value>
+  </data>
+  <data name="SubscribeDlg_Username.Header" xml:space="preserve">
+    <value>Kullanıcı adı</value>
+  </data>
+  <data name="SubscribeDlg_UsernameAmpPassword.Content" xml:space="preserve">
+    <value>Kullanıcı adı ve parola</value>
+  </data>
   <data name="SubscribeMute.Content" xml:space="preserve">
     <value>Bildirimleri sessize al</value>
+  </data>
+  <data name="Supporter_Button" xml:space="preserve">
+    <value>Destekçi ol</value>
+  </data>
+  <data name="Supporter_ButtonWithPrice" xml:space="preserve">
+    <value>Destekçi ol – {0}</value>
+  </data>
+  <data name="Supporter_NetworkError" xml:space="preserve">
+    <value>Microsoft Store'a ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin.</value>
+  </data>
+  <data name="Supporter_PurchaseFailed" xml:space="preserve">
+    <value>Microsoft Store satın alma işlemini tamamlayamadı. Lütfen daha sonra yeniden deneyin.</value>
+  </data>
+  <data name="Supporter_StoreUnavailable" xml:space="preserve">
+    <value>Microsoft Store şu anda kullanılamıyor.</value>
+  </data>
+  <data name="TestNotification_Message" xml:space="preserve">
+    <value>Bu, Notidesk'ten gönderilen bir test bildirimidir.</value>
+  </data>
+  <data name="TestNotification_Title" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="Topic_ClearAllNotificationsShown.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Burada gösterilen tüm bildirimleri temizle</value>
+  </data>
+  <data name="Topic_ClickSubscribeToTopic.Text" xml:space="preserve">
+    <value>Bir abonelik oluşturmak için 'Konuya abone ol'a tıklayın. Ardından mesaj gönderebilirsiniz ve mesajlar burada görünür.</value>
+  </data>
+  <data name="Topic_CopyCommand.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Komutu kopyala</value>
+  </data>
+  <data name="Topic_Default.Content" xml:space="preserve">
+    <value>Varsayılan</value>
+  </data>
+  <data name="Topic_Delete.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Topic_High.Content" xml:space="preserve">
+    <value>Yüksek</value>
+  </data>
+  <data name="Topic_ItLooksLikeYou.Text" xml:space="preserve">
+    <value>Henüz hiç aboneliğiniz yok gibi görünüyor.</value>
+  </data>
+  <data name="Topic_Low.Content" xml:space="preserve">
+    <value>Düşük</value>
+  </data>
+  <data name="Topic_Max.Content" xml:space="preserve">
+    <value>En yüksek</value>
+  </data>
+  <data name="Topic_Min.Content" xml:space="preserve">
+    <value>En düşük</value>
+  </data>
+  <data name="Topic_MoreOptions.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Diğer seçenekler</value>
+  </data>
+  <data name="Topic_Send.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Gönder</value>
+  </data>
+  <data name="Topic_SubscribeToTopic.Text" xml:space="preserve">
+    <value>Konuya abone ol</value>
+  </data>
+  <data name="Topic_TagsCommaSeparated.PlaceholderText" xml:space="preserve">
+    <value>Etiketler (virgülle ayrılmış)</value>
+  </data>
+  <data name="Topic_Title.PlaceholderText" xml:space="preserve">
+    <value>Başlık</value>
+  </data>
+  <data name="Topic_ToSendANotification.Text" xml:space="preserve">
+    <value>Bildirim göndermek için aşağıdaki kutuya yazın veya şu komutu çalıştırın:</value>
+  </data>
+  <data name="Topic_TypeAMessageHere.PlaceholderText" xml:space="preserve">
+    <value>Buraya bir mesaj yazın</value>
+  </data>
+  <data name="Topic_YouHavenTReceived.Text" xml:space="preserve">
+    <value>Bu konu için henüz hiç bildirim almadınız.</value>
   </data>
   <data name="TopicMenuConnectAgent.Text" xml:space="preserve">
     <value>Bir ajan bağla…</value>
   </data>
   <data name="TopicMenuEdit.Text" xml:space="preserve">
     <value>Konuyu düzenle…</value>
+  </data>
+  <data name="Unsubscribe_Confirm" xml:space="preserve">
+    <value>'{0}' için mesaj alımı durdurulup konu kaldırılsın mı? Mesaj geçmişi de silinir.</value>
+  </data>
+  <data name="Unsubscribe_Title" xml:space="preserve">
+    <value>Abonelikten çık</value>
   </data>
 </root>

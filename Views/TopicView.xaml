@@ -67,6 +67,7 @@
                         <FontIcon FontSize="16" Glyph="{x:Bind helpers:XamlHelpers.MuteGlyph(ViewModel.SelectedIsMuted), Mode=OneWay}" />
                     </Button>
                     <Button
+                        x:Uid="Topic_ClearAllNotificationsShown"
                         AutomationProperties.AutomationId="ClearButton"
                         Click="Clear_Click"
                         Style="{StaticResource SubtleButtonStyle}"
@@ -91,10 +92,12 @@
                     Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                     Glyph="&#xE91C;" />
                 <TextBlock
+                    x:Uid="Topic_ItLooksLikeYou"
                     HorizontalAlignment="Center"
                     Style="{StaticResource SubtitleTextBlockStyle}"
                     Text="It looks like you don't have any subscriptions yet." />
                 <TextBlock
+                    x:Uid="Topic_ClickSubscribeToTopic"
                     HorizontalAlignment="Center"
                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                     Text="Click 'Subscribe to topic' to create one. After that, you can send messages and they'll appear here."
@@ -106,7 +109,7 @@
                     Style="{StaticResource AccentButtonStyle}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <FontIcon FontSize="14" Glyph="&#xE710;" />
-                        <TextBlock Text="Subscribe to topic" />
+                        <TextBlock x:Uid="Topic_SubscribeToTopic" Text="Subscribe to topic" />
                     </StackPanel>
                 </Button>
             </StackPanel>
@@ -149,12 +152,14 @@
                     Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                     Glyph="&#xE7E7;" />
                 <TextBlock
+                    x:Uid="Topic_YouHavenTReceived"
                     HorizontalAlignment="Center"
                     Style="{StaticResource SubtitleTextBlockStyle}"
                     Text="You haven't received any notifications for this topic yet."
                     TextAlignment="Center"
                     TextWrapping="Wrap" />
                 <TextBlock
+                    x:Uid="Topic_ToSendANotification"
                     HorizontalAlignment="Center"
                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                     Text="To send a notification, type in the box below, or run this command:"
@@ -177,6 +182,7 @@
                             Text="{x:Bind ViewModel.ExampleCommand, Mode=OneWay}"
                             TextWrapping="Wrap" />
                         <Button
+                            x:Uid="Topic_CopyCommand"
                             Grid.Column="1"
                             Click="CopyExample_Click"
                             Style="{StaticResource SubtleButtonStyle}"
@@ -239,6 +245,7 @@
                                             Style="{StaticResource CaptionTextBlockStyle}"
                                             Text="{x:Bind TimeDisplay}" />
                                         <Button
+                                            x:Uid="Topic_Delete"
                                             Grid.Column="1"
                                             Width="30"
                                             Height="30"
@@ -374,6 +381,7 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <TextBox
+                        x:Uid="Topic_Title"
                         Grid.Column="0"
                         PlaceholderText="Title"
                         Text="{x:Bind ViewModel.ComposeTitle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
@@ -381,13 +389,14 @@
                         Grid.Column="1"
                         MinWidth="130"
                         SelectedIndex="{x:Bind ViewModel.ComposePriorityIndex, Mode=TwoWay}">
-                        <ComboBoxItem Content="Min" />
-                        <ComboBoxItem Content="Low" />
-                        <ComboBoxItem Content="Default" />
-                        <ComboBoxItem Content="High" />
-                        <ComboBoxItem Content="Max" />
+                        <ComboBoxItem x:Uid="Topic_Min" Content="Min" />
+                        <ComboBoxItem x:Uid="Topic_Low" Content="Low" />
+                        <ComboBoxItem x:Uid="Topic_Default" Content="Default" />
+                        <ComboBoxItem x:Uid="Topic_High" Content="High" />
+                        <ComboBoxItem x:Uid="Topic_Max" Content="Max" />
                     </ComboBox>
                     <TextBox
+                        x:Uid="Topic_TagsCommaSeparated"
                         Grid.Column="2"
                         PlaceholderText="Tags (comma-separated)"
                         Text="{x:Bind ViewModel.ComposeTags, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
@@ -400,12 +409,14 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <ToggleButton
+                        x:Uid="Topic_MoreOptions"
                         Grid.Column="0"
                         IsChecked="{x:Bind ViewModel.ComposeExpanded, Mode=TwoWay}"
                         ToolTipService.ToolTip="More options">
                         <FontIcon FontSize="14" Glyph="&#xE70E;" />
                     </ToggleButton>
                     <TextBox
+                        x:Uid="Topic_TypeAMessageHere"
                         Grid.Column="1"
                         x:Name="ComposeBox"
                         AutomationProperties.AutomationId="ComposeBox"
@@ -413,6 +424,7 @@
                         PlaceholderText="Type a message here"
                         Text="{x:Bind ViewModel.ComposeText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                     <Button
+                        x:Uid="Topic_Send"
                         Grid.Column="2"
                         AutomationProperties.AutomationId="ComposeSend"
                         Command="{x:Bind ViewModel.SendComposeCommand}"

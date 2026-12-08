@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentDialog
+    x:Uid="SendDlg_PublishNotification"
     x:Class="NtfyDesktop.Views.SendDialog"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -20,6 +21,7 @@
     <ScrollViewer MaxHeight="620">
         <StackPanel Width="680" Spacing="12">
             <ComboBox
+                x:Uid="SendDlg_SubscribedTopic"
                 HorizontalAlignment="Stretch"
                 AutomationProperties.AutomationId="SendSubscription"
                 DisplayMemberPath="DisplayName"
@@ -35,11 +37,13 @@
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
                 <TextBox
+                    x:Uid="SendDlg_ServiceURL"
                     Grid.Column="0"
                     AutomationProperties.AutomationId="SendServer"
                     Header="Service URL"
                     Text="{x:Bind ViewModel.ServerUrl, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                 <TextBox
+                    x:Uid="SendDlg_TopicName"
                     Grid.Column="1"
                     AutomationProperties.AutomationId="SendTopic"
                     Header="Topic name"
@@ -48,11 +52,13 @@
             </Grid>
 
             <TextBox
+                x:Uid="SendDlg_TitleOptional"
                 AutomationProperties.AutomationId="SendTitle"
                 Header="Title (optional)"
                 Text="{x:Bind ViewModel.Title, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
             <TextBox
+                x:Uid="SendDlg_Message"
                 MinHeight="110"
                 AcceptsReturn="True"
                 AutomationProperties.AutomationId="SendMessage"
@@ -62,48 +68,55 @@
                 TextWrapping="Wrap" />
 
             <CheckBox
+                x:Uid="SendDlg_FormatAsMarkdown"
                 AutomationProperties.AutomationId="SendMarkdown"
                 Content="Format as Markdown"
                 IsChecked="{x:Bind ViewModel.Markdown, Mode=TwoWay}" />
 
             <ComboBox
+                x:Uid="SendDlg_Priority"
                 AutomationProperties.AutomationId="SendPriority"
                 Header="Priority"
                 SelectedIndex="{x:Bind ViewModel.PriorityIndex, Mode=TwoWay}">
-                <ComboBoxItem Content="Min priority" />
-                <ComboBoxItem Content="Low priority" />
-                <ComboBoxItem Content="Default priority" />
-                <ComboBoxItem Content="High priority" />
-                <ComboBoxItem Content="Max priority" />
+                <ComboBoxItem x:Uid="SendDlg_MinPriority" Content="Min priority" />
+                <ComboBoxItem x:Uid="SendDlg_LowPriority" Content="Low priority" />
+                <ComboBoxItem x:Uid="SendDlg_DefaultPriority" Content="Default priority" />
+                <ComboBoxItem x:Uid="SendDlg_HighPriority" Content="High priority" />
+                <ComboBoxItem x:Uid="SendDlg_MaxPriority" Content="Max priority" />
             </ComboBox>
 
             <TextBox
+                x:Uid="SendDlg_TagsAmpEmojisComma"
                 AutomationProperties.AutomationId="SendTags"
                 Header="Tags &amp; emojis (comma-separated)"
                 PlaceholderText="warning, skull, backup"
                 Text="{x:Bind ViewModel.Tags, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
             <Expander
+                x:Uid="SendDlg_OtherFeatures"
                 HorizontalAlignment="Stretch"
                 HorizontalContentAlignment="Stretch"
                 Header="Other features">
                 <StackPanel Spacing="12">
                     <TextBox
+                        x:Uid="SendDlg_ClickURL"
                         AutomationProperties.AutomationId="SendClick"
                         Header="Click URL"
                         PlaceholderText="https://example.com"
                         Text="{x:Bind ViewModel.ClickUrl, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                     <TextBox
+                        x:Uid="SendDlg_AttachFileByURL"
                         AutomationProperties.AutomationId="SendAttachUrl"
                         Header="Attach file by URL"
                         PlaceholderText="https://example.com/file.zip"
                         Text="{x:Bind ViewModel.AttachUrl, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                     <TextBox
+                        x:Uid="SendDlg_FilenameOptional"
                         AutomationProperties.AutomationId="SendFilename"
                         Header="Filename (optional)"
                         Text="{x:Bind ViewModel.AttachFilename, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                     <StackPanel Spacing="4">
-                        <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Text="Attach local file" />
+                        <TextBlock x:Uid="SendDlg_AttachLocalFile" Style="{StaticResource CaptionTextBlockStyle}" Text="Attach local file" />
                         <Grid ColumnSpacing="8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
@@ -111,15 +124,18 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <TextBox
+                                x:Uid="SendDlg_NoFileChosen"
                                 Grid.Column="0"
                                 IsReadOnly="True"
                                 PlaceholderText="No file chosen"
                                 Text="{x:Bind ViewModel.LocalFileName, Mode=OneWay}" />
                             <Button
+                                x:Uid="SendDlg_Browse"
                                 Grid.Column="1"
                                 Click="BrowseFile_Click"
                                 Content="Browse…" />
                             <Button
+                                x:Uid="SendDlg_Clear"
                                 Grid.Column="2"
                                 Click="ClearFile_Click"
                                 Style="{StaticResource SubtleButtonStyle}"
@@ -130,11 +146,13 @@
                         </Grid>
                     </StackPanel>
                     <TextBox
+                        x:Uid="SendDlg_ForwardToEmail"
                         AutomationProperties.AutomationId="SendEmail"
                         Header="Forward to email"
                         PlaceholderText="you@example.com"
                         Text="{x:Bind ViewModel.Email, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                     <TextBox
+                        x:Uid="SendDlg_DelayDelivery"
                         AutomationProperties.AutomationId="SendDelay"
                         Header="Delay delivery"
                         PlaceholderText="30min, or &quot;tomorrow, 10am&quot;"
@@ -143,13 +161,14 @@
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                         Style="{StaticResource CaptionTextBlockStyle}"
                         TextWrapping="Wrap">
-                        <Run Text="For all send features and examples, see the" />
-                        <Hyperlink NavigateUri="https://docs.ntfy.sh/publish/">ntfy publish documentation</Hyperlink><Run Text="." />
+                        <Run x:Uid="SendDlg_ForAllSendFeatures" Text="For all send features and examples, see the" />
+                        <Hyperlink NavigateUri="https://docs.ntfy.sh/publish/"><Run x:Uid="SendDlg_PublishDocsLink" Text="ntfy publish documentation" /></Hyperlink><Run x:Uid="SendDlg_PublishDocsEnd" Text="." />
                     </TextBlock>
                 </StackPanel>
             </Expander>
 
             <CheckBox
+                x:Uid="SendDlg_PublishAnotherKeepDialog"
                 AutomationProperties.AutomationId="SendPublishAnother"
                 Content="Publish another (keep dialog open)"
                 IsChecked="{x:Bind ViewModel.PublishAnother, Mode=TwoWay}" />

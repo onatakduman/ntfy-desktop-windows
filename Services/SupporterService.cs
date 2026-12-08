@@ -68,7 +68,7 @@ public sealed class SupporterService
     {
         if (_product is null)
         {
-            return "The Microsoft Store isn't available right now.";
+            return Loc.S("Supporter_StoreUnavailable");
         }
         try
         {
@@ -82,15 +82,15 @@ public sealed class SupporterService
                 case StorePurchaseStatus.NotPurchased:
                     return null; // cancelled
                 case StorePurchaseStatus.NetworkError:
-                    return "Couldn't reach the Microsoft Store. Check your connection and try again.";
+                    return Loc.S("Supporter_NetworkError");
                 default:
-                    return "The Microsoft Store couldn't complete the purchase. Please try again later.";
+                    return Loc.S("Supporter_PurchaseFailed");
             }
         }
         catch (Exception ex)
         {
             System.Diagnostics.Debug.WriteLine($"Supporter purchase failed: {ex.Message}");
-            return "The Microsoft Store couldn't complete the purchase. Please try again later.";
+            return Loc.S("Supporter_PurchaseFailed");
         }
     }
 

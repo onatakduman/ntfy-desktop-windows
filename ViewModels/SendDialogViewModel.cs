@@ -120,7 +120,7 @@ public partial class SendDialogViewModel : ObservableObject
 
         if (string.IsNullOrWhiteSpace(ServerUrl) || string.IsNullOrWhiteSpace(Topic))
         {
-            StatusMessage = "Server and topic are required.";
+            StatusMessage = Loc.S("Send_ErrorRequired");
             return false;
         }
 
@@ -155,7 +155,7 @@ public partial class SendDialogViewModel : ObservableObject
 
             if (!success)
             {
-                StatusMessage = $"Publish failed: {error}";
+                StatusMessage = Loc.F("Send_Failed", error);
                 return false;
             }
 
@@ -164,7 +164,7 @@ public partial class SendDialogViewModel : ObservableObject
                 // Keep the dialog open; clear the per-message fields.
                 MessageText = string.Empty;
                 Title = string.Empty;
-                StatusMessage = $"Published to {topic}.";
+                StatusMessage = Loc.F("Send_Published", topic);
                 return false;
             }
 
