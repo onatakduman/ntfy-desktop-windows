@@ -116,6 +116,7 @@
                             SelectedIndex="{x:Bind ViewModel.NotificationSoundIndex, Mode=TwoWay}" />
                         <Button
                             Grid.Column="2"
+                            x:Uid="PreviewSoundButton"
                             AutomationProperties.AutomationId="PreviewSoundButton"
                             Command="{x:Bind ViewModel.PreviewSoundCommand}"
                             Style="{StaticResource SubtleButtonStyle}"
@@ -123,6 +124,123 @@
                             <FontIcon FontSize="14" Glyph="&#xE768;" />
                         </Button>
                     </Grid>
+                </Border>
+
+                <Border
+                    Padding="16"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{StaticResource ControlCornerRadius}">
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Spacing="2">
+                            <TextBlock x:Uid="SettingsHighSoundTitle" Text="High priority sound" />
+                            <TextBlock
+                                x:Uid="SettingsHighSoundDescription"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Text="Sound for high and urgent priority messages."
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ComboBox
+                            Grid.Column="1"
+                            MinWidth="180"
+                            AutomationProperties.AutomationId="HighSoundSelector"
+                            ItemsSource="{x:Bind ViewModel.HighSoundLabels}"
+                            SelectedIndex="{x:Bind ViewModel.HighPrioritySoundIndex, Mode=TwoWay}" />
+                        <Button
+                            x:Uid="PreviewSoundButton"
+                            Grid.Column="2"
+                            AutomationProperties.AutomationId="PreviewHighSoundButton"
+                            Command="{x:Bind ViewModel.PreviewHighPrioritySoundCommand}"
+                            Style="{StaticResource SubtleButtonStyle}"
+                            ToolTipService.ToolTip="Preview sound">
+                            <FontIcon FontSize="14" Glyph="&#xE768;" />
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <Border
+                    Padding="16"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{StaticResource ControlCornerRadius}">
+                    <StackPanel Spacing="8">
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Spacing="2">
+                                <TextBlock x:Uid="SettingsCustomSoundsTitle" Text="Custom sounds" />
+                                <TextBlock
+                                    x:Uid="SettingsCustomSoundsDescription"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    Text="Any audio file up to 30 seconds. Added sounds appear in the sound menus above."
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                            <Button
+                                x:Uid="SettingsAddSound"
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                AutomationProperties.AutomationId="AddSoundButton"
+                                Click="AddSound_Click"
+                                Content="Add sound…" />
+                        </Grid>
+                        <ItemsControl ItemsSource="{x:Bind ViewModel.CustomSounds}" Visibility="{x:Bind helpers:XamlHelpers.BoolToVisibility(ViewModel.HasCustomSounds), Mode=OneWay}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="models:CustomSound">
+                                    <Grid Padding="0,2" ColumnSpacing="8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <FontIcon
+                                            Grid.Column="0"
+                                            FontSize="14"
+                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                            Glyph="&#xEC4F;" />
+                                        <TextBlock
+                                            Grid.Column="1"
+                                            VerticalAlignment="Center"
+                                            Text="{x:Bind Name}"
+                                            TextTrimming="CharacterEllipsis" />
+                                        <Button
+                                            x:Uid="PreviewSoundButton"
+                                            Grid.Column="2"
+                                            Click="PreviewCustomSound_Click"
+                                            Style="{StaticResource SubtleButtonStyle}"
+                                            ToolTipService.ToolTip="Preview sound">
+                                            <FontIcon FontSize="14" Glyph="&#xE768;" />
+                                        </Button>
+                                        <Button
+                                            x:Uid="RemoveSoundButton"
+                                            Grid.Column="3"
+                                            Click="RemoveCustomSound_Click"
+                                            Style="{StaticResource SubtleButtonStyle}"
+                                            ToolTipService.ToolTip="Remove sound">
+                                            <FontIcon FontSize="14" Glyph="&#xE74D;" />
+                                        </Button>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock
+                            Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="{x:Bind ViewModel.SoundError, Mode=OneWay}"
+                            TextWrapping="Wrap"
+                            Visibility="{x:Bind helpers:XamlHelpers.BoolToVisibility(ViewModel.HasSoundError), Mode=OneWay}" />
+                    </StackPanel>
                 </Border>
 
                 <Border

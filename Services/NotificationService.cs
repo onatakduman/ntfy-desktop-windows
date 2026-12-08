@@ -153,7 +153,7 @@ public sealed class NotificationService
 
             ApplyUrgency(builder, message.Priority, hasButtons: count > 0);
 
-            ApplyAudio(builder, App.Settings.NotificationSound);
+            ApplyAudio(builder, App.Settings.SoundKeyForPriority(message.Priority));
 
             if (message.HasClick)
             {
@@ -328,8 +328,35 @@ public sealed class NotificationService
         _ => "Windows can't show notifications for Notidesk right now. Messages still arrive here.",
     };
 
+    /// <summary>
+    /// Every sound the pickers offer, in order: the built-in Windows sounds, then the
+    /// user's custom sounds.
+    /// </summary>
+    public static List<(string Key, string Label)> SoundOptions()
+    {
+        var list = Sounds.Select(x => (x.Key, Loc.S("Sound_" + x.Key))).ToList();
+        foreach (var custom in App.Settings.CustomSounds)
+        {
+            list.Add((custom.Key, custom.Name));
+        }
+        return list;
+    }
+
     private static void ApplyAudio(AppNotificationBuilder builder, string? soundKey)
     {
+        if (SoundLibrary.Find(soundKey) is { } custom && File.Exists(SoundLibrary.FilePath(custom)))
+        {
+            try
+            {
+                builder.SetAudioUri(SoundLibrary.AudioUri(custom), AppNotificationAudioLooping.None);
+                return;
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"SetAudio (custom) failed: {ex.Message}");
+            }
+        }
+
         var entry = Sounds.FirstOrDefaultByKey(soundKey);
         if (entry.SoundEvent is null)
         {
@@ -348,9 +375,30 @@ public sealed class NotificationService
         }
     }
 
-    /// <summary>Plays the preview .wav for a sound key (used by the Settings ▶ button).</summary>
+    private Windows.Media.Playback.MediaPlayer? _previewPlayer;
+
+    /// <summary>Plays a sound key once (used by the Settings ▶ buttons).</summary>
     public void PreviewSound(string? soundKey)
     {
+        if (SoundLibrary.Find(soundKey) is { } custom)
+        {
+            try
+            {
+                var path = SoundLibrary.FilePath(custom);
+                if (File.Exists(path))
+                {
+                    _previewPlayer ??= new Windows.Media.Playback.MediaPlayer();
+                    _previewPlayer.Source = Windows.Media.Core.MediaSource.CreateFromUri(new Uri(path));
+                    _previewPlayer.Play();
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"PreviewSound (custom) failed: {ex.Message}");
+            }
+            return;
+        }
+
         var entry = Sounds.FirstOrDefaultByKey(soundKey);
         if (string.IsNullOrEmpty(entry.Wav))
         {

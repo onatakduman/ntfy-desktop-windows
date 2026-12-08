@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using NtfyDesktop.Models;
+using NtfyDesktop.Services;
 using NtfyDesktop.ViewModels;
 
 namespace NtfyDesktop.Views;
@@ -29,6 +30,47 @@ public sealed partial class SettingsView : UserControl
         if (args.WindowActivationState != WindowActivationState.Deactivated)
         {
             ViewModel.RefreshNotificationPermission();
+        }
+    }
+
+    private async void AddSound_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            var picker = new Windows.Storage.Pickers.FileOpenPicker
+            {
+                SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.MusicLibrary,
+            };
+            foreach (var ext in SoundLibrary.Extensions)
+            {
+                picker.FileTypeFilter.Add(ext);
+            }
+            // Pickers in a desktop app need the owner window.
+            WinRT.Interop.InitializeWithWindow.Initialize(picker, WinRT.Interop.WindowNative.GetWindowHandle(App.Window));
+            if (await picker.PickSingleFileAsync() is { } file)
+            {
+                await ViewModel.AddCustomSoundAsync(file);
+            }
+        }
+        catch (System.Exception ex)
+        {
+            ViewModel.SoundError = Loc.F("Sound_ErrorImport", ex.Message);
+        }
+    }
+
+    private void PreviewCustomSound_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is CustomSound sound)
+        {
+            ViewModel.PreviewCustomSound(sound);
+        }
+    }
+
+    private void RemoveCustomSound_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is CustomSound sound)
+        {
+            ViewModel.RemoveCustomSound(sound);
         }
     }
 

@@ -37,8 +37,8 @@ public partial class SettingsPageViewModel : ObservableObject
         Credentials = new ObservableCollection<ServerCredential>(s.Credentials);
         CredServer = s.DefaultServerUrl;
 
-        SoundLabels = new ObservableCollection<string>(NotificationService.Sounds.Select(x => x.Label));
-        NotificationSoundIndex = IndexOfSoundKey(s.NotificationSound);
+        CustomSounds = new ObservableCollection<CustomSound>(s.CustomSounds);
+        RebuildSoundLists();
         MinPriorityIndex = System.Math.Clamp(s.MinNotificationPriority - 1, 0, 4);
         MessageOrderIndex = s.NewestFirst ? 0 : 1;
         _loading = false;
@@ -202,54 +202,153 @@ public partial class SettingsPageViewModel : ObservableObject
         }
     }
 
-    // --- Notification sound + minimum priority ---
+    // --- Notification sounds + minimum priority ---
 
-    /// <summary>Display labels for the notification-sound dropdown.</summary>
-    public ObservableCollection<string> SoundLabels { get; }
+    private readonly List<string> _soundKeys = new();
 
-    /// <summary>Index into <see cref="NotificationService.Sounds"/>.</summary>
+    /// <summary>Labels for the notification-sound dropdown (built-in, then custom sounds).</summary>
+    public ObservableCollection<string> SoundLabels { get; } = new();
+
+    /// <summary>The same list after "Same as above", for the high-priority dropdown.</summary>
+    public ObservableCollection<string> HighSoundLabels { get; } = new();
+
+    /// <summary>Index into <see cref="SoundLabels"/>.</summary>
     [ObservableProperty]
     public partial int NotificationSoundIndex { get; set; }
+
+    /// <summary>Index into <see cref="HighSoundLabels"/>; 0 is "Same as above".</summary>
+    [ObservableProperty]
+    public partial int HighPrioritySoundIndex { get; set; }
 
     /// <summary>0..4 maps to minimum priority 1..5.</summary>
     [ObservableProperty]
     public partial int MinPriorityIndex { get; set; }
 
-    private static int IndexOfSoundKey(string? key)
+    public ObservableCollection<CustomSound> CustomSounds { get; }
+
+    public bool HasCustomSounds => CustomSounds.Count > 0;
+
+    /// <summary>Why the last "Add sound…" failed, or null.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasSoundError))]
+    public partial string? SoundError { get; set; }
+
+    public bool HasSoundError => !string.IsNullOrEmpty(SoundError);
+
+    private bool _rebuildingSounds;
+
+    /// <summary>Refills both sound dropdowns and re-selects the saved sounds.</summary>
+    private void RebuildSoundLists()
     {
-        for (var i = 0; i < NotificationService.Sounds.Count; i++)
+        _rebuildingSounds = true;
+        try
         {
-            if (string.Equals(NotificationService.Sounds[i].Key, key, System.StringComparison.OrdinalIgnoreCase))
+            var options = NotificationService.SoundOptions();
+            _soundKeys.Clear();
+            SoundLabels.Clear();
+            HighSoundLabels.Clear();
+            HighSoundLabels.Add(Loc.S("Sound_SameAsAbove"));
+            foreach (var (key, label) in options)
             {
-                return i;
+                _soundKeys.Add(key);
+                SoundLabels.Add(label);
+                HighSoundLabels.Add(label);
             }
+            NotificationSoundIndex = Math.Max(0, IndexOfSoundKey(App.Settings.NotificationSound));
+            HighPrioritySoundIndex = string.IsNullOrEmpty(App.Settings.HighPrioritySound)
+                ? 0
+                : IndexOfSoundKey(App.Settings.HighPrioritySound) + 1;
         }
-        return 0;
+        finally
+        {
+            _rebuildingSounds = false;
+        }
+        OnPropertyChanged(nameof(HasCustomSounds));
     }
+
+    private int IndexOfSoundKey(string? key) =>
+        _soundKeys.FindIndex(k => string.Equals(k, key, StringComparison.OrdinalIgnoreCase));
 
     partial void OnNotificationSoundIndexChanged(int value)
     {
-        if (value < 0 || value >= NotificationService.Sounds.Count)
+        if (_rebuildingSounds || value < 0 || value >= _soundKeys.Count)
         {
             return;
         }
-        App.Settings.NotificationSound = NotificationService.Sounds[value].Key;
+        App.Settings.NotificationSound = _soundKeys[value];
+        Persist();
+    }
+
+    partial void OnHighPrioritySoundIndexChanged(int value)
+    {
+        if (_rebuildingSounds || value < 0 || value > _soundKeys.Count)
+        {
+            return;
+        }
+        App.Settings.HighPrioritySound = value == 0 ? null : _soundKeys[value - 1];
         Persist();
     }
 
     partial void OnMinPriorityIndexChanged(int value)
     {
-        App.Settings.MinNotificationPriority = System.Math.Clamp(value, 0, 4) + 1;
+        App.Settings.MinNotificationPriority = Math.Clamp(value, 0, 4) + 1;
         Persist();
     }
 
     [RelayCommand]
     private void PreviewSound()
     {
-        if (NotificationSoundIndex >= 0 && NotificationSoundIndex < NotificationService.Sounds.Count)
+        if (NotificationSoundIndex >= 0 && NotificationSoundIndex < _soundKeys.Count)
         {
-            App.Notifications.PreviewSound(NotificationService.Sounds[NotificationSoundIndex].Key);
+            App.Notifications.PreviewSound(_soundKeys[NotificationSoundIndex]);
         }
+    }
+
+    [RelayCommand]
+    private void PreviewHighPrioritySound() =>
+        App.Notifications.PreviewSound(App.Settings.SoundKeyForPriority(4));
+
+    public void PreviewCustomSound(CustomSound sound) => App.Notifications.PreviewSound(sound.Key);
+
+    /// <summary>Imports a picked audio file and offers it in both dropdowns.</summary>
+    public async Task AddCustomSoundAsync(Windows.Storage.StorageFile file)
+    {
+        SoundError = null;
+        try
+        {
+            var sound = await SoundLibrary.ImportAsync(file);
+            App.Settings.CustomSounds.Add(sound);
+            CustomSounds.Add(sound);
+            RebuildSoundLists();
+            Persist();
+        }
+        catch (SoundImportException ex)
+        {
+            SoundError = ex.Message;
+        }
+        catch (Exception ex)
+        {
+            SoundError = Loc.F("Sound_ErrorImport", ex.Message);
+        }
+    }
+
+    /// <summary>Removes a custom sound; pickers that used it go back to their defaults.</summary>
+    public void RemoveCustomSound(CustomSound sound)
+    {
+        var s = App.Settings;
+        s.CustomSounds.RemoveAll(c => c.Id == sound.Id);
+        CustomSounds.Remove(sound);
+        if (s.NotificationSound == sound.Key)
+        {
+            s.NotificationSound = "Default";
+        }
+        if (s.HighPrioritySound == sound.Key)
+        {
+            s.HighPrioritySound = null;
+        }
+        SoundLibrary.Delete(sound);
+        RebuildSoundLists();
+        Persist();
     }
 
     /// <summary>The subscribed topics, shown as a management list.</summary>
