@@ -84,7 +84,7 @@ public sealed class NotificationService
 
     /// <summary>
     /// Builds and shows a toast for the given message, applying the configured
-    /// sound, priority emphasis, icon/image, and "view" action buttons.
+    /// sound, priority emphasis, icon/image, and action buttons.
     /// </summary>
     public void Show(NtfyMessage message)
     {
@@ -108,11 +108,6 @@ public sealed class NotificationService
                 builder.AddText(message.TagsDisplay);
             }
 
-            if (message.Priority >= 4)
-            {
-                builder.SetScenario(AppNotificationScenario.Urgent);
-            }
-
             // Icon as the app-logo override; image attachments as an inline image.
             // Only web images: these URLs come from whoever published the message.
             if (UrlLauncher.IsWeb(message.IconUri))
@@ -125,9 +120,9 @@ public sealed class NotificationService
             }
 
             // "view" action buttons open their URL directly.
+            var count = 0;
             if (message.HasActions)
             {
-                var count = 0;
                 foreach (var action in message.Actions!)
                 {
                     if (count >= 3)
@@ -143,6 +138,8 @@ public sealed class NotificationService
                 }
             }
 
+            ApplyUrgency(builder, message.Priority, hasButtons: count > 0);
+
             ApplyAudio(builder, App.Settings.NotificationSound);
 
             if (message.HasClick)
@@ -157,6 +154,11 @@ public sealed class NotificationService
             {
                 notification.Expiration = DateTimeOffset.Now.AddHours(8);
             }
+            else if (message.Priority >= 4)
+            {
+                // High and max priority: shown ahead of other toasts in Action Center.
+                notification.Priority = AppNotificationPriority.High;
+            }
 
             AppNotificationManager.Default.Show(notification);
         }
@@ -165,6 +167,71 @@ public sealed class NotificationService
             Debug.WriteLine($"Show notification failed: {ex.Message}");
         }
     }
+
+    /// <summary>
+    /// Max priority (5) uses the urgent scenario, which breaks through Do Not Disturb.
+    /// Windows only supports it on newer builds and throws on older ones, which used to
+    /// lose the whole toast; there it falls back to a reminder (stays on screen until
+    /// dismissed, but only when the toast has a button to dismiss it with) or a normal
+    /// toast.
+    /// </summary>
+    private static void ApplyUrgency(AppNotificationBuilder builder, int priority, bool hasButtons)
+    {
+        if (priority < 5)
+        {
+            return;
+        }
+
+        var urgentSupported = false;
+        try
+        {
+            urgentSupported = AppNotificationBuilder.IsUrgentScenarioSupported();
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"IsUrgentScenarioSupported failed: {ex.Message}");
+        }
+
+        if (urgentSupported)
+        {
+            builder.SetScenario(AppNotificationScenario.Urgent);
+        }
+        else if (hasButtons)
+        {
+            builder.SetScenario(AppNotificationScenario.Reminder);
+        }
+    }
+
+    /// <summary>
+    /// Whether Windows lets this app show toasts. Turned off per app or globally in
+    /// Settings → System → Notifications, or by group policy; messages still arrive
+    /// but toasts are silently dropped.
+    /// </summary>
+    public static AppNotificationSetting GetSetting()
+    {
+        try
+        {
+            return AppNotificationManager.Default.Setting;
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Reading the notification setting failed: {ex.Message}");
+            return AppNotificationSetting.Enabled; // unknown: don't show a false warning
+        }
+    }
+
+    /// <summary>A user-facing explanation when toasts are blocked, or null when they're allowed.</summary>
+    public static string? GetBlockedReason() => GetSetting() switch
+    {
+        AppNotificationSetting.Enabled => null,
+        AppNotificationSetting.DisabledForApplication =>
+            "Notifications for Notidesk are turned off in Windows Settings. Messages still arrive here, but no toasts appear.",
+        AppNotificationSetting.DisabledForUser =>
+            "All notifications are turned off in Windows Settings. Messages still arrive here, but no toasts appear.",
+        AppNotificationSetting.DisabledByGroupPolicy =>
+            "Notifications are turned off by your organization's policy. Messages still arrive here, but no toasts appear.",
+        _ => "Windows can't show notifications for Notidesk right now. Messages still arrive here.",
+    };
 
     private static void ApplyAudio(AppNotificationBuilder builder, string? soundKey)
     {

@@ -26,6 +26,18 @@
 
         <ScrollViewer Grid.Row="1" Padding="24,16,24,24">
             <StackPanel HorizontalAlignment="Stretch" Spacing="8">
+                <!--  Shown when Windows blocks our toasts (per app, globally or by policy).  -->
+                <InfoBar
+                    Title="Windows notifications are off"
+                    IsClosable="False"
+                    IsOpen="{x:Bind ViewModel.IsNotificationsBlocked, Mode=OneWay}"
+                    Message="{x:Bind ViewModel.NotificationsBlockedMessage, Mode=OneWay}"
+                    Severity="Warning">
+                    <InfoBar.ActionButton>
+                        <HyperlinkButton Click="OpenNotificationSettings_Click" Content="Open notification settings" />
+                    </InfoBar.ActionButton>
+                </InfoBar>
+
                 <Border
                     Padding="16"
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
